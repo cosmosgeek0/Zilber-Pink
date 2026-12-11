@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\spcl}[1]{\langle #1\rangle}
+\newcommand{\wscl}[1]{\langle #1\rangle_{\mathrm{ws}}}
+\newcommand{\dws}{\delta_{\mathrm{ws}}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Opt}{\operatorname{Opt}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\oa}{\mathrm{oa}}
+\newcommand{\muinf}{\mu_\infty}
+\newcommand{\ord}{\operatorname{ord}}
+\DeclareMathOperator{\degp}{deg}
+\title{Weak optimality does not control Galois orbits:\\ a toric surface construction and a radical-fiber reduction}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026 (revised)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each integer $k\geq 1$ we construct one smooth irreducible surface in $\Gm^{k+4}$ over $\Q$, contained in no proper translate of a subtorus and containing no positive-dimensional torus coset. It nevertheless contains a family of rational points that are isolated atypical components of intersections with their smallest special subvarieties and are weakly optimal, but not optimal. Their special closures have unbounded degree and trivial Galois orbits. In the family there are exactly $\binom{B}{k}$ distinct closures of degree at most the integer $B\geq k$ in the standard projective embedding. All these points lie on one maximal atypical curve. We then give a sharp relative degree bound of two for optimal singleton lifts on products with the curve $(x,x+1)$. For a product with a curve parametrized by affine-linear forms having distinct zeros, we classify every maximal atypical curve, reduce the remaining maximal atypical points to an explicit radical unit equation over a rank-drop locus, and prove finiteness of genuine optimal points of bounded algebraic degree or bounded first-coordinate height. In particular only finitely many optimal points have nontrivial relative field extension or multiplicatively dependent first two coordinates. The relative degree bound is attained even outside all positive-dimensional atypical subvarieties. These results diagnose a specific invalid strengthening of orbit-counting hypotheses; they do not establish the full Zilber--Pink conjecture.
+\end{abstract}
+
+\section{Scope and the arithmetic issue}
+All subvarieties in this note are nonempty, closed and irreducible unless otherwise stated. In a torus $G=\Gm^n$ over $\C$, a special subvariety is a torsion translate of a connected subtorus. A weakly special subvariety is any translate of a connected subtorus. We use the notation
+\[
+ \delta(A)=\dim\spcl{A}-\dim A,\qquad
+ \dws(A)=\dim\wscl{A}-\dim A,
+\]
+where the brackets denote the smallest containing special and weakly special subvarieties, respectively. Optimality in $V$ means $\delta(A)<\delta(D)$ for every $A\subsetneq D\subseteq V$; weak optimality uses $\dws$ instead. These notions and the point-counting strategy are developed in \cite{HP,DR}.
+
+For $V$ whose smallest special closure is $G$, an intersection component $A$ of $V\cap T$ with $T$ special is atypical when
+\[
+ \dim A>\dim V+\dim T-n.
+\]
+The conjecture asks for finiteness of the maximal atypical components. The full problem (MathDB 316098) includes semiabelian and mixed Shimura varieties, not only tori \cite{MathDB,Pink}. We use the ambient torus for all atypicality assertions below. It equals the smallest special closure of every surface considered here.
+
+An arithmetic hypothesis in the point-counting strategy is a bound of the shape
+\begin{equation}\label{eq:lgo}
+ [K(P):K]\geq c\,\Delta(\spcl{P})^\eta
+\end{equation}
+for optimal singletons on a fixed variety, with $c,\eta>0$ independent of $P$. Here $K$ is a fixed field of definition and $\Delta$ measures special complexity. In the original settings of abelian varieties and products of modular curves, \cite[Section 8]{HP} explicitly distinguishes optimality from being a component of an intersection; Daw and Ren \cite[Conjecture 11.1]{DR} make the optimal-singleton hypothesis in the pure Shimura setting. In their notation \cite[Remark 11.4]{DR}, the anomalous-free restriction is sufficient for the appropriate points to be optimal. We do not dispute those statements. Already \cite[Section 8]{HP} rejects an unrestricted orbit bound for all intersection components, and \cite[p.~54]{BMZplane} exhibits the fixed-coordinate power mechanism for producing unbounded-height points on anomalous curves. Our example makes this latter mechanism quantitative for isolated atypical rational points with exactly determined special closure and weak defect. It concerns a toric analogue of \eqref{eq:lgo} with special optimality removed or replaced by weak optimality. It also shows why it is inadequate to remove only cosets contained in $V$, rather than anomalous intersections with cosets.
+
+For the toric example we use either the degree of the projective closure under $(z_1,\ldots,z_n)\mapsto[1:z_1:\cdots:z_n]$, or the minimum possible largest sup norm of the vectors of an integral basis of the saturated relation lattice. For arbitrary torsion cosets the latter alone does not measure torsion orders; all the closures used in our counterexample are connected subgroups, so no torsion-order issue occurs.
+
+\section{Special closures and fields of definition}
+For an irreducible $Z\subseteq\Gm^n$ write
+\[
+ L(Z)=\{a\in\Z^n:z^a\text{ is identically a root of unity on }Z\}.
+\]
+This is saturated: if a positive power of a function is identically a root of unity, the function is identically one of its roots, by irreducibility. A basis of this lattice extends to a basis of $\Z^n$. The equations $z^a=\zeta_a$ for a basis of $L(Z)$ therefore cut out a connected torsion coset (a translate of a connected subtorus); it is the smallest special subvariety containing $Z$, since every special coset is defined by equations of this form. In particular
+\begin{equation}\label{eq:rank}
+ \dim\spcl{Z}=n-\rk L(Z)
+ =\rk\langle z_1,\ldots,z_n\rangle\pmod{\muinf}
+\end{equation}
+in the multiplicative group of the function field of $Z$ modulo its roots of unity. The rank on the right is the dimension of the rational span after quotienting by torsion. The analogous construction with arbitrary nonzero constant character values gives the weakly special closure. At a point, \eqref{eq:rank} is simply the multiplicative rank of its coordinates modulo roots of unity.
+
+\begin{lemma}\label{lem:field}
+If $A$ is optimal in $V$, then $A$ is an irreducible component of $V\cap\spcl{A}$. If $V$ is defined over a finitely generated subfield $K\subset\C$, then $A$ is defined over a finite algebraic extension of $K$. For an optimal singleton $P$, $K(\spcl{P})=K(\zeta_1,\ldots,\zeta_\ell)\subseteq K(P)$, where $K(\spcl{P})$ denotes the minimal field of definition over $K$ of the special closure and $\zeta_j=P^{a_j}$ for any integral basis $(a_j)_{j=1}^{\ell}$ of $L(P)$.
+\end{lemma}
+\begin{proof}
+If an irreducible component $D$ of the intersection properly contains $A$, then $\spcl{D}\subseteq\spcl{A}$ and $\delta(D)\leq\dim\spcl{A}-\dim D<\delta(A)$, a contradiction. Every toric special coset has equations over a cyclotomic number field, so all components of the intersection are defined over finite extensions of $K$. The basis equations $z^{a_j}=\zeta_j$ exhibit a definition over $K(\zeta_1,\ldots,\zeta_\ell)$. Conversely if the coset is defined over a field $E$ containing $K$, every automorphism of $\C$ fixing $E$ fixes each character value $\zeta_j$; since these values are algebraic over $E$ and characteristic is zero, each lies in $E$. Thus this is exactly its minimal field of definition over $K$, and $\zeta_j=P^{a_j}\in K(P)$. All fields in the tower are finite over $K$.
+\end{proof}
+
+In particular the orbit size factors as
+\[
+ [K(P):K]=[K(\spcl{P}):K]\,[K(P):K(\spcl{P})].
+\]
+Large geometric degree of the special closure need not force either factor to be large. The example in Section 3 makes both factors one, even for isolated intersections. Weak optimality alone does not imply algebraicity over the field of definition of the ambient variety: arbitrary translating points of weakly special cosets can be transcendental. In Section 3 every point, including transcendental points, is weakly optimal, so weak optimality by itself gives no finite field-extension assertion. For a general semiabelian variety over a field of definition, connected algebraic subgroups are all defined over some fixed finite extension, by \cite[Lemma 2.6]{BKS}; torsion translations still need their own algebraic fields. No general mixed-Shimura field or complexity estimate is asserted here.
+
+\section{A fixed-surface obstruction with exact complexity}
+Let $p_1,\ldots,p_k$ be distinct positive rational primes, $k\geq1$. In $G=\Gm^{k+4}$ with coordinates $(u,v,z_1,\ldots,z_k,w_1,w_2)$ consider the surface
+\begin{equation}\label{eq:surface}
+ V=\{(x,x+1,y+p_1,\ldots,y+p_k,1+y,1+2y)\},
+\end{equation}
+where $x,y$ range over $\C$ subject to nonvanishing of all displayed coordinates. This is a closed subvariety of the torus: the displayed affine-linear equations can be expressed in the coordinates using $x=u$ and $y=w_1-1$. It is isomorphic to the product of two affine lines minus finitely many points. In particular it is smooth and geometrically irreducible over $\Q$.
+
+\begin{theorem}\label{thm:obstruction}
+For $V$ in \eqref{eq:surface}, the following hold.
+\begin{enumerate}
+\item $\wscl{V}=\spcl{V}=G$ and $V$ contains no positive-dimensional weakly special subvariety.
+\item The curve $W$ given by $y=0$ is a maximal atypical component and is optimal in $V$. Its special defect is $k+1$, its weak defect is $1$, and $\delta(V)=k+2$.
+\item For each $m=(m_1,\ldots,m_k)\in\Z_{\geq1}^k$, put $a_m=\prod_i p_i^{m_i}$ and
+\[
+ P_m=(a_m,a_m+1,p_1,\ldots,p_k,1,1).
+\]
+Its smallest special closure is the connected subgroup
+\begin{equation}\label{eq:T}
+ T_m:\quad w_1=w_2=1,\qquad u=\prod_{i=1}^k z_i^{m_i}.
+\end{equation}
+The intersection $V\cap T_m$ consists exactly of $P_m$ as a set. It is an atypical singleton, is weakly optimal, but is not optimal in $V$.
+\item Both $P_m$ and $T_m$ are defined over $\Q$. The two complexities described in Section 1 are exactly
+\[
+ \degp(T_m)=\sum_i m_i,\qquad
+ \min_{\mathcal B\ \mathrm{basis\ of}\ L(P_m)}
+       \max_{a\in\mathcal B}\|a\|_\infty=\max_i m_i.
+\]
+All $P_m$ and all $T_m$ are distinct as $m$ varies. For integers $B\geq k$, the number of members of this family with $\degp(T_m)\leq B$ is $\binom{B}{k}$; the number with the lattice complexity at most $B$ is $B^k$ (for $B\geq1$).
+\end{enumerate}
+Consequently neither isolated atypicality nor weak optimality, nor their conjunction with the absence of contained positive-dimensional cosets, suffices for a bound of the form \eqref{eq:lgo} on a fixed toric variety.
+\end{theorem}
+\begin{proof}
+The two factors in \eqref{eq:surface} are the curves $(x,x+1)$ and $(y+p_i,1+y,1+2y)$, respectively. Their coordinate functions have distinct simple zeros in their respective affine lines. Thus a monomial in the coordinates that is constant has all its exponents zero, by taking orders at these zeros. Applying the same reasoning to the product shows that its weakly special closure is the whole ambient torus. A coset inside either curve would, if positive-dimensional, be the entire curve (since cosets are closed and the curve is irreducible), which is impossible by this calculation. The projections of a coset in the product are cosets in the two factors. If both projections are zero-dimensional the coset is a point; otherwise one of the factors would contain a positive-dimensional coset. This proves (1) and also shows every singleton of $V$ is weakly optimal: any larger subvariety of weak defect zero would itself be a coset.
+
+The special closure of $W$ is $T_0=\{w_1=w_2=1\}$. Indeed the divisors of $x$ and $x+1$ force their exponents to vanish in any constant character on $W$; the remaining relation modulo torsion among the $p_i$ is trivial by prime valuations. Thus $\dim T_0=k+2$ and $\delta(W)=k+1$. The weak closure of $W$ is the coset of the two-dimensional coordinate torus with all the other coordinates fixed, hence $\dws(W)=1$. Also $\delta(V)=k+4-2=k+2$. We have $V\cap T_0=W$ and its expected dimension is $2+(k+2)-(k+4)=0$, whereas $W$ has dimension one. Since $V$ itself is not atypical and is the only strictly larger irreducible subvariety of $V$ containing $W$, the curve is maximal atypical and optimal.
+
+The integer $a_m+1>1$ is coprime to every $p_i$. Choose any prime dividing it. In a multiplicative relation among the coordinates of $P_m$ modulo roots of unity (all coordinates are positive rationals), the valuation at this prime forces the exponent of $v$ to be zero. Valuations at $p_i$ then force the exponent of $z_i$ to be minus $m_i$ times that of $u$. Therefore the saturated relation lattice has basis
+\[
+ (1,0,-m_1,\ldots,-m_k,0,0),\quad e_{w_1},\quad e_{w_2}.
+\]
+Here $e_{w_j}$ is the coordinate unit vector. Formula \eqref{eq:rank} proves \eqref{eq:T}. Substitution of the equations of $T_m$ in \eqref{eq:surface} first forces $y=0$, then $x=a_m$. The intersection has expected dimension $2+(k+1)-(k+4)=-1$. Moreover $\delta(P_m)=k+1=\delta(W)$, so $P_m$ fails special optimality, despite its weak optimality.
+
+Every basis of the lattice must include at least one vector whose coefficient on the first displayed basis vector is nonzero; its sup norm is at least $\max_i m_i$. The displayed basis attains this bound. In the projective linear subspace given by $w_1=w_2=z_0$ the closure of $T_m$ is the hypersurface
+\[
+ u z_0^{M-1}-\prod_i z_i^{m_i}=0,\qquad M=\sum_i m_i.
+\]
+The affine equation is irreducible (linear and monic in $u$). Its homogenization is irreducible since it has no factor $z_0$ and dehomogenizes to the irreducible equation. The torus part is dense in this hypersurface, so its projective degree is $M$. Unique factorization gives distinct $a_m$, and the graph equation gives distinct $T_m$. Counting positive integer $k$-tuples with sum at most $B$ gives $\binom Bk$, while bounding each entry by $B$ gives $B^k$. The field and orbit assertions follow immediately from the displayed coordinates and equations.
+\end{proof}
+
+The example also excludes an overly broad counting step in logarithmic coordinates. The logarithmic relation parameters $m_i$ have rational height at most $B$ for the $B^k$ members in the box. In real logarithmic coordinates the incidence admits the continuous definable lift, for real $t_i>0$,
+\[
+ \log u=\sum_i t_i\log p_i,\qquad
+ \log v=\log\bigl(1+\exp(\textstyle\sum_i t_i\log p_i)\bigr),
+ \qquad y=0.
+\]
+The parameter projection contains a real open box. Counting rational parameters without excluding algebraic blocks cannot produce the desired contradiction. The entire lift lies in the one atypical curve $W$. Also the logarithmic projective height of $P_m$ is $\log(a_m+1)$, unbounded as $M$ grows. There is no contradiction with estimates that include point height, such as \cite[Lemma 4.2]{BKS}.
+
+\section{A sharp radical lifting bound}
+For a subgroup $\Gamma\subseteq\C^*$ define its radical by
+\[
+ \rad(\Gamma)=\{z\in\C^*:z^N\in\Gamma\text{ for some }N\geq1\}.
+\]
+It contains all roots of unity; for a finitely generated $\Gamma$ it has the same finite rank as $\Gamma$.
+
+\begin{lemma}\label{lem:radical}
+Let $F\subseteq\C$ be a field, and let $a\in\C\setminus\{0,-1\}$ satisfy $a^m,(a+1)^n\in F$ for positive integers $m,n$. Then
+\[
+ [F(a):F]\leq2.
+\]
+If $a\notin F$, it belongs to a cyclotomic field over $\Q$ and its absolute logarithmic height satisfies $h(a)\leq2\log 2$. If $a$ is real then $a\in F$, without any reality assumption on $F$. The degree bound is sharp.
+\end{lemma}
+\begin{proof}
+Any $F$-conjugate $b$ of $a$ satisfies $|b|=|a|$ and $|b+1|=|a+1|$, because the powers are fixed. Subtraction of the squared absolute values shows $\operatorname{Re}(b)=\operatorname{Re}(a)$; the first equality then gives $b=a$ or $b=\overline a$. Characteristic zero ensures separability and proves the bound. In particular a real $a$ has only one conjugate, even without requiring $F$ real. If a different conjugate exists, write $b=\zeta a$, $b+1=\eta(a+1)$, where $\zeta,\eta$ are roots of unity. They are distinct, for equality would force both to be one. It follows that
+\[
+ a=\frac{\eta-1}{\zeta-\eta}.
+\]
+This is cyclotomic and the standard inequalities for logarithmic Weil height give $h(a)\leq h(\eta-1)+h(\zeta-\eta)\leq2\log2$. Also $h(a+1)\leq h(a)+\log2$. For $F=\Q$, a primitive third root $a$ has $a+1$ a sixth root of unity and realizes degree two.
+\end{proof}
+
+Let $C_0=\{(x,x+1):x\ne0,-1\}\subset\Gm^2$. Let $B\subseteq\Gm^q$ be any irreducible subvariety and let $V=C_0\times B$. For $b=(b_1,\ldots,b_q)\in B$ define $s(b)=\rk\langle b_1,\ldots,b_q\rangle$ modulo torsion and $\Gamma_b=\langle b_1,\ldots,b_q\rangle$.
+
+\begin{theorem}\label{thm:lift}
+If $P=(a,a+1,b)$ is an optimal singleton in $C_0\times B$, then $a,a+1\in\rad(\Gamma_b)$ and $\delta(P)=s(b)$. Over any field $K\subseteq\C$, we have
+\begin{equation}\label{eq:deg2}
+ [K(P):K(b)]\leq2.
+\end{equation}
+If this degree is two, then $a$ is cyclotomic and $h(a)\leq2\log2$. The number of possible $a$ in the fiber over $b$ is at most $2^{8(2s(b)+1)}\leq2^{8(2q+1)}$.
+\end{theorem}
+\begin{proof}
+The fiber $W_b=C_0\times\{b\}$ has special closure dimension $2+s(b)$, by taking the orders of the first two coordinate functions at $0,-1$ in $\C(x)$, then computing the constant relations. Its special defect is $1+s(b)$. Any point over $b$ has special defect at least $s(b)$, since the coordinates include those of $b$. Strict optimality against $W_b$ thus forces equality, and by the rank formula both $a$ and $a+1$ lie in the radical of $\Gamma_b$. Apply Lemma \ref{lem:radical} with $F=K(b)$. Finally, the equation $(a+1)-a=1$ is a two-variable unit equation in $\rad(\Gamma_b)^2$, a subgroup of rank $2s(b)\leq2q$. The solutions are nondegenerate because neither summand vanishes. The group $\rad(\Gamma_b)^2$ is the division closure of the finitely generated group $\Gamma_b^2$ (take a common multiple of the two radical exponents). The two-variable theorem of Beukers and Schlickewei \cite[Theorem 1.1]{BS}, applied to $(-a,a+1)$, gives at most $2^{8(2s(b)+1)}$ solutions; the sign lies in the radical. The more general theorem of Evertse, Schlickewei and Schmidt \cite[Theorem 1.1]{ESS} also gives uniform finiteness. The degree bound itself is elementary.
+\end{proof}
+
+For algebraic $b$ and a number field $K$ the orbit size of an optimal singleton lift is between $[K(b):K]$ and $2[K(b):K]$. Thus increasing radical denominators cannot supply extra orbit growth in this product. The degree-two estimate is attained by $a$ a primitive third root at $y=0$ on \eqref{eq:surface}, as also follows from the optimality criterion below. The height statement for $a\notin K(b)$ is unconditional; no corresponding uniform height bound for $a\in K(b)$ is inferred. The radical condition is necessary for arbitrary $B$, not sufficient: comparison with other positive-dimensional subvarieties is required. Corollary \ref{cor:exact} supplies exactly that missing converse in the linear-curve setting.
+
+\section{Exact reduction on products of two linear curves}
+Let $q\geq2$ and take nonconstant affine-linear forms $f_i(y)\in\Q[y]$, $1\leq i\leq q$, with pairwise distinct zeros. Write
+\[
+ U=\{y\in\C:\prod_i f_i(y)\ne0\},\qquad
+ B=\{(f_1(y),\ldots,f_q(y)):y\in U\},\quad V=C_0\times B.
+\]
+Here and below $b$ denotes a value of $y$ in $U$, and $s(b)$ means the rank of $(f_1(b),\ldots,f_q(b))$. The symbol $\Gamma_b$ has the corresponding meaning. These varieties are closed in their tori: a single coordinate of $B$ recovers $y$ by an affine-linear expression. The order argument used above proves that both curves are contained in no proper coset. Hence $V$ is contained in no proper coset, $\delta(V)=q$, and no positive-dimensional coset is contained in $V$.
+
+Nevertheless the usual anomalous-free locus $V^{\oa}$ of \cite{BMZ,Hab} is empty. Every fiber $W_b=C_0\times\{(f_i(b))_i\}$ lies in a translate of a two-dimensional coordinate subtorus, in which its intersection with $V$ has dimension one instead of at most $\max(0,2+2-(q+2))=0$. This is an anomalous intersection with a coset, not a coset contained in $V$.
+
+\begin{theorem}\label{thm:curves}
+The maximal atypical curves of $V$ are exactly the following.
+\begin{enumerate}
+\item Vertical fibers $W_b$ with $s(b)\leq q-2$. There are finitely many.
+\item The graphs $x=R(y)$ where $R$ and $R+1$ both belong to the radical of the group generated by $f_1,\ldots,f_q$ in an algebraic closure of $\C(y)$. Every such graph is given by a rational function $R\in\C(y)$. There are two constant graphs, with $R=(-1\pm\sqrt{-3})/2$. All nonconstant graphs are defined over $\Q$ and are enumerated by the finite test
+\begin{equation}\label{eq:graph}
+ R=\epsilon\prod_i f_i^{m_i},\qquad
+ R+1=\epsilon'\prod_i f_i^{n_i},\quad
+ \epsilon,\epsilon'\in\{\pm1\},\quad |m_i|,|n_i|\leq q-1,
+\end{equation}
+with equality checked as a rational-function identity and $R$ nonconstant.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+An irreducible curve in $V$ is atypical if and only if its special defect is strictly less than $q$. For the forward implication compare its smallest special closure with the witnessing special subvariety. For the reverse implication it is a component of the intersection with its smallest special closure: the only possible strictly larger component would be $V$, which has full special closure. Each atypical curve is maximal, since $V$ is not atypical. The vertical fiber calculation gives defect $1+s(b)$, proving the criterion in (1). The curve $B$ is defined over $\Q$ and is contained in no proper algebraic subgroup (any such containment would give a nontrivial character relation). The curve theorem of Maurin \cite{Maurin}, or \cite[Theorem 1.1]{BKS}, therefore proves finiteness of its points of rank at most $q-2$. Points with a nontrivial relation are algebraic: raising a relation to kill torsion yields a nonzero rational function equation over $\Q$, which is not an identity by the distinct-zero hypothesis. Thus the algebraic curve theorem applies to all the indicated complex points.
+
+Any other curve $D$ dominates the $y$-line. The functions $f_i(y)$ are independent modulo torsion on it, by taking their distinct orders in $\C(y)$; hence $\dim\spcl{D}\geq q$. Atypicality is equivalent to $\dim\spcl{D}=q$. This is equivalent, by \eqref{eq:rank}, to the two remaining coordinate functions $x,x+1$ belonging to the radical of the group generated by the $f_i$ in $\C(D)^*$. In particular $x$ is algebraic over $\C(y)$; since $D$ is a subvariety of the open $(x,y)$-plane, its function field is $\C(y)(x)$.
+
+In fact $x\in\C(y)$. Otherwise a different conjugate $x'$ over $\C(y)$ would have $x'=\zeta x$ and $x'+1=\eta(x+1)$, with $\zeta,\eta$ roots of unity. These are distinct as in Lemma \ref{lem:radical}, so $x=(\eta-1)/(\zeta-\eta)\in\C$, a contradiction. This algebraic argument does not require embedding $\C(y)$ in $\C$ over $\C$. Set $R=x$. From a relation $R^N=\prod f_i^{a_i}$, the order at each simple zero gives $a_i=N m_i$ for an integer $m_i$. Consequently $R=\xi\prod f_i^{m_i}$ with a root of unity $\xi$. The same reasoning applies to $R+1$. If $R$ is constant, all exponents vanish and $R,R+1$ are roots of unity; intersecting the two unit circles gives the two claimed constants.
+
+The following degree estimate is the standard rational function unit-equation (or function-field abc) argument; we include it to make the finite test self-contained. For nonconstant $R$, write $d=\degp(R:\mathbb P^1\to\mathbb P^1)$. Its preimages of $0,-1,\infty$ lie in the $q+1$ element set of zeros of the $f_i$ and the point at infinity. The ramification contribution over those three distinct values is $3d$ minus the number of distinct preimages, at least $3d-(q+1)$. Riemann--Hurwitz bounds this by $2d-2$, giving $d\leq q-1$. Every order of $R$ and $R+1$ at a finite zero of an $f_i$ therefore has absolute value at most $q-1$. If $F=\prod f_i^{m_i}$ and $G=\prod f_i^{n_i}$, the identity $\xi F+1=\xi'G$ forces $F,G$ to be linearly independent over $\C$, since otherwise $F$ would be constant. The two coefficients are uniquely determined by a linear system over $\Q$ (clear denominators and compare coefficients). Thus they are rational roots of unity, hence signs. This proves the finite enumeration. Conversely every tested graph has rank $q$ in its function field and is an atypical curve. The rational functions and their translates by one are nonzero and regular on $U$ because they are monomials in the nonvanishing forms there. Hence the graphs are closed irreducible subvarieties of $V$ and exhaust the dominating curves.
+\end{proof}
+
+\begin{corollary}\label{cor:exact}
+Write $\mathcal R$ for the finite set of graphs in Theorem \ref{thm:curves}. The maximal atypical singletons are exactly
+\begin{equation}\label{eq:exceptional}
+ (a,a+1,(f_i(b))_i):\quad s(b)=q-1,\quad
+ a,a+1\in\rad(\Gamma_b),\quad a\notin\{R(b):R\in\mathcal R\}.
+\end{equation}
+The optimal singletons in $V$ are precisely these points together with all points over $s(b)\leq q-2$ having $a,a+1\in\rad(\Gamma_b)$. In particular there are finitely many optimal singletons over the latter rank locus. The full maximal-atypical finiteness assertion for this $V$ is equivalent to finiteness of the set of base values $b$ supporting \eqref{eq:exceptional}.
+\end{corollary}
+\begin{proof}
+Any point on a vertical atypical fiber or on an atypical graph cannot be a maximal atypical singleton. For a point outside those curves, the base rank is at least $q-1$. If it is atypical, its special defect is less than $q$, hence its rank is $q-1$ and both first coordinates are in the radical. Conversely any point satisfying \eqref{eq:exceptional} has defect $q-1$ and lies on no atypical curve. Its intersection with its smallest special closure is isolated at that point, since a positive-dimensional component containing it would have defect at most $q-2$ for a curve, or contain $V$ with special closure of dimension $q+2$, both impossible. It is therefore a maximal atypical singleton and is optimal.
+
+For optimality in general Theorem \ref{thm:lift} forces defect $s(b)$ and the radical condition. Every curve dominating $y$ has special defect at least $q-1$, and the only vertical curve through the point is $W_b$ with defect $s(b)+1$. If $s(b)\leq q-2$, all strictly larger subvarieties have larger defect, so the radical condition is sufficient. If $s(b)=q-1$, strict optimality fails exactly on the graphs. If $s(b)=q$, the point has the same defect as $V$ and is not optimal. Finiteness over the lower-rank locus follows from Theorems \ref{thm:lift} and \ref{thm:curves}. Finally, the uniform finite fiber bound of Theorem \ref{thm:lift} gives the stated equivalence.
+\end{proof}
+
+\begin{remark}[Sharpness on maximal atypical points]\label{rem:sharp}
+Take $q=3$ and $f_1=y+2$, $f_2=y+3$, $f_3=y+6$. At $b=0$ the base group is $\langle2,3\rangle$ of rank two, equal to $q-1$. Let $a=i\sqrt3$. Then $a^4=9$ and $(a+1)^6=64$, so both are in the radical. This is not a constant graph value, since the constant graphs are third roots of unity, and every nonconstant graph takes a rational value at $b=0$. Corollary \ref{cor:exact} proves that the resulting point is a maximal atypical singleton and optimal; its relative degree over $\Q(b)=\Q$ is exactly two. The same fiber also has a maximal atypical singleton with relative degree one: take $a=8$, $a+1=9$. If a nonconstant graph $R$ took the value $8$ at zero, its monomial representation in \eqref{eq:graph} would satisfy $m_1+m_3=3$ by the $2$-adic valuation. As its degree is at most two, each $|m_j|\leq2$, whence $m_1,m_3>0$. The total zero multiplicity of $R$ at $-2,-6$ would then be at least three, impossible. It is not on a constant graph either. Thus the sharp upper and lower relative degrees are realized even after removing every positive-dimensional atypical subvariety of this fixed surface.
+\end{remark}
+
+For the curve $W$ in Section 3, the criterion specializes to $a,a+1\in\rad\langle p_1,\ldots,p_k\rangle$. Its rational points that are optimal are exactly the solutions with both $a$ and $a+1$ rational $S$-units for $S=\{p_1,\ldots,p_k\}$. The examples $P_m$ fail this criterion since $a_m+1$ has a prime divisor outside $S$. This supplies a strict optimality test even though the whole weakly anomalous locus is $V$.
+
+\begin{corollary}\label{cor:boundeddegree}
+For each positive integer $D$, the surface in this section has only finitely many optimal singletons $P$ with $[\Q(P):\Q]\leq D$. In particular special-closure complexity tending to infinity along genuine optimal singletons forces their Galois orbit sizes over $\Q$ to tend to infinity, qualitatively.
+\end{corollary}
+\begin{proof}
+Every such point is algebraic by Lemma \ref{lem:field}. The base satisfies $s(b)\leq q-1$ by Corollary \ref{cor:exact}. The curve $B$ has full anomalous-free locus, since it is a curve contained in no proper coset. Apply the bounded height theorem for tori \cite{Hab} (in the complementary codimension one case) to its intersection with algebraic subgroups of codimension at least one. This bounds the heights of all $f_i(b)$ for $s(b)\leq q-1$. Since an affine-linear coordinate recovers $b$ over $\Q$, the height of $b$ is bounded as well. Northcott's theorem gives finitely many $b$ of degree at most $D$. Each fiber supports finitely many optimal points by Theorem \ref{thm:lift}. For the final assertion, only finitely many special closures can occur among the finite set of optimal points of bounded degree.
+\end{proof}
+
+\section{Eliminating the relative-degree-two branch}
+For this section retain the hypotheses of Section 5, including $q\geq2$. Let $h$ be the absolute logarithmic Weil height, and put $H(P)=\max(1,h(a),h(a+1),\max_i h(f_i(b)))$ for algebraic points. The bounded-height theorem used in Corollary \ref{cor:boundeddegree} gives a constant $C_B$ such that $h(f_i(b))\leq C_B$ whenever $s(b)\leq q-1$; this bounds the base height regardless of the degree of $b$.
+
+\begin{theorem}\label{thm:finiteheight}
+For each real $M\geq0$, there are only finitely many optimal singleton points in $V$ with $h(a)\leq M$. Consequently the following two sets of optimal singletons are finite:
+\begin{enumerate}
+\item those with $[\Q(P):\Q(b)]=2$;
+\item those for which $a$ and $a+1$ are multiplicatively dependent modulo roots of unity.
+\end{enumerate}
+When $q=2$, every optimal singleton belongs to (2), so the maximal atypical finiteness statement holds for $V$.
+\end{theorem}
+\begin{proof}
+By Lemma \ref{lem:field}, all optimal points are algebraic. Corollary \ref{cor:exact} and the unit-equation bound already show finiteness over $s(b)\leq q-2$. Thus it suffices to treat the remaining points, namely the maximal atypical singletons in \eqref{eq:exceptional}.
+
+Use $V^{\mathrm{ta}}$ in the sense of \cite[p.~71, Lemma 8.1]{BMZplane}: for a surface in $\Gm^{q+2}$, remove all curves contained in torsion cosets of dimension at most $q$, and the surface itself if contained in a proper torsion coset. The latter does not occur here. The former curves are precisely the atypical curves of Theorem \ref{thm:curves}; this follows from the defect criterion in its proof, and does not require that the ordinary anomalous-free locus be nonempty. Every point of \eqref{eq:exceptional} thus lies in $V^{\mathrm{ta}}$. Its special closure has dimension $q-1=(q+2)-2-1$. Every torsion coset of a connected subtorus is contained in an algebraic subgroup of the same dimension (adjoin the finite group generated by a torsion translating point). Hence these points lie in the union $\mathcal H_{q-1}$ of algebraic subgroups of dimension at most $q-1$. All hypotheses of \cite[Lemma 8.1]{BMZplane} are satisfied: $V$ is defined over $\Q$, is irreducible of dimension two, and $2\leq(q+2)-1$. That lemma asserts finiteness of points in $V^{\mathrm{ta}}(\Qbar)\cap\mathcal H_{q-1}$ of any fixed bounded height. If $h(a)\leq M$ then $h(a+1)\leq M+\log2$ and the remaining coordinates are bounded by $C_B$. The required finiteness follows.
+
+For (1), use Lemma \ref{lem:radical} and Theorem \ref{thm:lift} with $F=\Q(b)$: $h(a)\leq2\log2$. For (2), apply the same toric bounded-height theorem to the curve $C_0$. Its anomalous-free locus is all of $C_0$ because the coordinate functions are independent modulo constants. Multiplicative dependence modulo torsion is exactly membership in an algebraic subgroup of codimension at least one, so $h(a)$ is bounded independently of $b$. If $q=2$, Corollary \ref{cor:exact} forces $s(b)\leq1$ and Theorem \ref{thm:lift} implies dependence of $a,a+1$. All optimal singletons are therefore finite in number, and Theorem \ref{thm:curves} gives finiteness of the maximal atypical curves. This last low-codimension case is included as a check and is not asserted to be a new case of the conjecture.
+\end{proof}
+
+A quantitative target can also be extracted directly from the proof of \cite[Lemma 8.1, pp.~71--73]{BMZplane}. In their notation $D=[\Q(P):\Q]$, $m=\dim V=2$, $r$ is the multiplicative rank of the coordinates, and the bounds (8.5) and the bound following (8.2) are
+\[
+ D\leq c_7(N\Pi)^{m/(m+1)},\qquad
+ N\Pi\leq c_{11}D(\log(3D))^\lambda H(P)^r.
+\]
+Here $N$ is a torsion order, $\Pi$ is the product of the lengths of the exponent columns of their multiplicative basis, and the constants are independent of $P$ and its height. The first bound uses isolation on the torsion-anomalous-free locus; it must not be applied to the points $P_m$ of Section 3. Combining these inequalities for the points of \eqref{eq:exceptional}, for which $r=q-1$, and raising to the power $3/2$ gives
+\begin{equation}\label{eq:target}
+ D\leq C(\log(3D))^{2\lambda}H(P)^{2(q-1)}.
+\end{equation}
+Thus an upper bound $h(a)\leq C'D^\theta$ on the remaining exceptional points for any fixed $0\leq\theta<1/(2(q-1))$ would already prove finiteness: the base height bound and $h(a+1)\leq h(a)+\log2$ would make the right side $O((\log(3D))^{2\lambda}D^{2(q-1)\theta})$, forcing $D$ bounded. Corollary \ref{cor:boundeddegree} would then apply. This quantitative target is a consequence of the cited proof, not a new general degree-height inequality.
+
+\section{Limitations and the remaining arithmetic step}
+This note establishes an explicit counterexample to a strengthening of a counting hypothesis, not to Zilber--Pink itself. In the example the unbounded-complexity family lies in a single maximal atypical curve. Neither \cite{HP} nor \cite{DR} asserts the false strengthening in the setting of the example. The underlying fixed-coordinate power construction and the distinction between the ordinary and torsion-anomalous-free loci are already present in \cite[p.~54]{BMZplane}. The contribution here is a fully computed example and a specific radical-fiber reduction, including exact optimality and sharpness off the atypical curves; no claim of priority is made. The cardinality, bounded-height finiteness and degree-height consequences explicitly use established theorems. In particular the refinement in Section 6 is not a general height theorem.
+
+For $q\geq3$, after deleting finitely many points, the only maximal atypical singletons left to treat satisfy \eqref{eq:exceptional} with
+\[
+ a\in\Q(b),\qquad \rk\langle a,a+1\rangle\pmod{\muinf}=2.
+\]
+Along any infinite sequence of distinct such points the degrees of $b$ and heights of $a$ must tend to infinity. The finite bound on the number of solutions for each $b$ does not bound the number of base values. The bounded height of the base does not itself bound radical exponents. A direct application of the ordinary bounded height theorem on $V$ is unavailable since $V^{\oa}=\varnothing$. The quantitative target \eqref{eq:target} suggests attacking the remaining two independent radical relations inside the varying fields $\Q(b)$; a general polynomial height bound in $D$ with a larger exponent would not by itself settle this inequality. Alternatively a polynomial orbit-complexity estimate plus a valid algebraic-block exclusion could lead to a counting proof. Neither such uniform estimate nor the requisite block argument is proved here. In particular, effective unit equations over a varying number field cannot simply be treated as a fixed-field estimate.
+
+The general conjecture covers arbitrary semiabelian and mixed Shimura varieties. None of the assertions here requires or verifies recent general proof claims, nor extends the elementary radical-fiber argument to those settings. The result is independent of those claims.
+
+\paragraph{AI assistance.} Substantial generative AI assistance (ChatGPT) was used to develop the arguments, examine the literature, and prepare this manuscript and its \LaTeX\ source. The revised note incorporates a further AI-assisted proof and literature audit, but has not been independently refereed by a human mathematician or formally verified.
+
+\begin{thebibliography}{99}
+\bibitem{BKS} F. Barroero, L. K\"uhne and H. Schmidt, Unlikely intersections of curves with algebraic subgroups in semiabelian varieties, \emph{Selecta Math. (N.S.)} \textbf{29} (2023), article 18. \href{https://doi.org/10.1007/s00029-022-00823-w}{doi:10.1007/s00029-022-00823-w}.
+\bibitem{BMZ} E. Bombieri, D. Masser and U. Zannier, Anomalous subvarieties---structure theorems and applications, \emph{Int. Math. Res. Not.} (2007), rnm057. \href{https://doi.org/10.1093/imrn/rnm057}{doi:10.1093/imrn/rnm057}.
+\bibitem{BMZplane} E. Bombieri, D. Masser and U. Zannier, Intersecting a plane with algebraic subgroups of multiplicative groups, \emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (5) \textbf{7} (2008), 51--80. \url{https://www.numdam.org/item/ASNSP_2008_5_7_1_51_0/}.
+\bibitem{BS} F. Beukers and H. P. Schlickewei, The equation $x+y=1$ in finitely generated groups, \emph{Acta Arith.} \textbf{78} (1996), 189--199. \href{https://doi.org/10.4064/aa-78-2-189-199}{doi:10.4064/aa-78-2-189-199}.
+\bibitem{DR} C. Daw and J. Ren, Applications of the hyperbolic Ax--Schanuel conjecture, \emph{Compos. Math.} \textbf{154} (2018), 1843--1888. \href{https://arxiv.org/abs/1703.08967}{arXiv:1703.08967}.
+\bibitem{ESS} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt, Linear equations in variables which lie in a multiplicative group, \emph{Ann. of Math.} \textbf{155} (2002), 807--836. \href{https://doi.org/10.2307/3062133}{doi:10.2307/3062133}.
+\bibitem{Hab} P. Habegger, On the bounded height conjecture, \emph{Int. Math. Res. Not.} (2009), 860--886. \href{https://doi.org/10.1093/imrn/rnn149}{doi:10.1093/imrn/rnn149}.
+\bibitem{HP} P. Habegger and J. Pila, O-minimality and certain atypical intersections, \emph{Ann. Sci. \'{E}c. Norm. Sup\'{e}r.} (4) \textbf{49} (2016), 813--858. \href{https://doi.org/10.24033/asens.2296}{doi:10.24033/asens.2296}; \href{https://arxiv.org/abs/1409.0771}{arXiv:1409.0771}.
+\bibitem{Maurin} G. Maurin, Courbes alg\'ebriques et \`equations multiplicatives, \emph{Math. Ann.} \textbf{341} (2008), 789--824. \href{https://doi.org/10.1007/s00208-008-0212-9}{doi:10.1007/s00208-008-0212-9}.
+\bibitem{Pink} R. Pink, A common generalization of the conjectures of Andr\'e--Oort, Manin--Mumford, and Mordell--Lang, preprint (2005). \url{https://people.math.ethz.ch/~pink/ftp/AOMMML.pdf}.
+\bibitem{MathDB} MathDB, Zilber--Pink conjecture, problem 316098. \url{https://mathdb.com/p/316098/zilber-pink-conjecture} (accessed 12 December 2026).
+\end{thebibliography}
+\end{document}

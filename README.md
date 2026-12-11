@@ -1,9 +1,17 @@
 # Zilber–Pink
 
+## Projection and finiteness in semiabelian varieties
+
+[Read the paper (PDF, 13 pages)](zilber-pink-projection-reductions.pdf) · [LaTeX source](zilber-pink-projection-reductions.tex)
+
+The paper bounds relative degrees of optimal lifts and proves finiteness for specified classes of subvarieties. It separates the fixed toric direction case from the uniformity problem over varying subgroups.
+
+## First working paper
+
 [Read the working paper (PDF, 11 pages)](zilber-pink-orbit-obstruction.pdf) · [LaTeX source](zilber-pink-orbit-obstruction.tex)
 
 The paper tests a proposed Galois-orbit bound on explicit toric surfaces. It distinguishes weakly optimal points from optimal points and studies the degree of radical lifts.
 
-This is a partial result. The general conjecture remains unresolved by this work. The paper was developed with substantial AI assistance and has not undergone independent peer review. No priority claim is made.
+These are partial results. The general conjecture remains unresolved by this work. The papers were developed with substantial AI assistance and have not undergone independent peer review. No priority claim is made.
 
 Correspondence · admin@cosmosgeek.org · b321014@iiit-bh.ac.in

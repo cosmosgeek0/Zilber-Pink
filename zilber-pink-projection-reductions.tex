@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\tor}{\mathrm{tors}}
+\newcommand{\cl}[1]{\langle #1\rangle}
+\newcommand{\wcl}[1]{\langle #1\rangle_{\mathrm{ws}}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\title{Optimal subvarieties under semiabelian projections:\\ finite-rank and relative Galois-degree bounds}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be a semiabelian variety with torus $T$ and abelian quotient $A$, and let $V\subset G$ be irreducible. We prove finiteness of the optimal subvarieties whose special subgroup has prescribed connected intersection with $T$ and whose weakly special closure projects to a coset meeting a fixed finite-rank subgroup of $A(\C)$. In toric rank at most one no prescription of the toric direction is needed. We characterize the minimum-defect cosets inside an abelian coset by a single finite-rank subgroup, and deduce full optimal finiteness for varieties with weakly special abelian image and relative defect at most one, in arbitrary toric rank. Over a number field we also obtain a uniform bound on the relative field degree of optimal points under arbitrary quotient homomorphisms for which the connected intersection of the kernel with the point's special subgroup is fixed. In particular all optimal points in toric rank one have bounded relative degree over their abelian projections. These results use finite-rank Mordell--Lang, its uniform version, and the weak-finiteness and projection results of Barroero--Dill. We give a conditional dimension reduction for distinguished morphisms, including mixed Shimura projections of relative dimension one, and identify its remaining generically finite case. The full Zilber--Pink conjecture is not proved.
+\end{abstract}
+\noindent\textbf{Scope and credits.} This note concerns the problem MathDB \#316098. The mathematical exploration, proofs, checking and manuscript drafting received substantial assistance from OpenAI's ChatGPT. The email addresses above are the contacts. No claim of priority or independent peer review is made. All conclusions below are deductions from the indicated established inputs, apart from statements expressly identified as conditional or open.
+
+\section{Definitions and statements}
+All varieties in the geometric arguments are over $\C$ and are irreducible and closed unless stated otherwise. We write the law of a semiabelian variety additively, even on its torus. A special subvariety is a coset $\tau+H$ with $H$ a connected algebraic subgroup and $\tau$ torsion; a weakly special subvariety is an arbitrary such coset. The smallest special and weakly special subvarieties containing $W$ are denoted by
+\[
+ S(W)=\cl{W}=\tau_W+H_W,\qquad \wcl{W}=w+L_W\quad(w\in W).
+\]
+In particular $L_W\subset H_W$. We use the defect $\delta(W)=\dim S(W)-\dim W$. A subvariety $W\subset V$ is optimal in $V$ if every $U$ with $W\subsetneq U\subseteq V$ satisfies $\delta(U)>\delta(W)$. Weak optimality uses $\dim\wcl{W}-\dim W$ instead. The two notions must not be interchanged.
+
+Write $T$ for the maximal torus of $G$, $A=G/T$, and $\pi:G\to A$ for the quotient. For a connected algebraic subgroup $H\subset G$ put $T(H)=(H\cap T)^0$, where the superscript denotes the identity component. For $W$ we abbreviate $T_W=T(H_W)$. A subgroup of complex points has finite rank if its tensor product over $\Z$ with $\Q$ is finite dimensional.
+
+\begin{theorem}[Projected finite-rank finiteness]\label{thm:projected}
+Fix $G,V$ as above, a connected subtorus $T_0\subseteq T$, and a finite-rank subgroup $\Gamma\subset A(\C)$. There are only finitely many optimal subvarieties $W$ of $V$ satisfying
+\begin{equation}\label{eq:projected}
+ T_W=T_0,\qquad \pi(\wcl{W})\cap\Gamma\ne\varnothing.
+\end{equation}
+Consequently, if the toric rank of $G$ is at most one, the second condition alone implies finiteness. More generally, in arbitrary toric rank the set is finite if $T_W$ is restricted to any fixed finite collection of subtori.
+\end{theorem}
+
+\begin{theorem}[Relative degree with a prescribed intersection]\label{thm:degree}
+Let $G,V$ be defined over a number field $K$. Fix a connected algebraic subgroup $D\subseteq G_{\overline K}$, where $\overline K\subset\C$. There is a constant $C=C(G,V,K,D)$ such that for every homomorphism $f:G\to Q$ of semiabelian varieties defined over $K$, and every algebraic optimal point $P\in V(\overline K)$ satisfying
+\begin{equation}\label{eq:degreehyp}
+ (H_P\cap\ker f)^0=D,
+\end{equation}
+we have
+\begin{equation}\label{eq:degree}
+ [K(P):K(f(P))]\leq C.
+\end{equation}
+The constant does not depend on $f$, $Q$ or $H_P$. The assertion permits disconnected kernels. In particular, for $\pi:G\to A$ and toric rank at most one, a single constant bounds the relative degrees of all algebraic optimal points.
+\end{theorem}
+
+The point of Theorem~\ref{thm:projected} is that $\pi^{-1}(\Gamma)$ will ordinarily have infinite rank; one cannot directly apply Mordell--Lang to it. The point of Theorem~\ref{thm:degree} is to separate variation of quotient maps from variation of their connected intersection with the special subgroup. The bound is an upper bound on a relative degree, not a large-orbit lower bound. Both theorems will be proved using general semiabelian geometry, with no splitting assumption.
+
+\section{Geometric facts about quotients and optimality}
+We record the needed known inputs and elementary reductions. We use the finite-rank Mordell--Lang theorem of McQuillan \cite{McQ} in the following form: the Zariski closure of the intersection of a subvariety of a semiabelian variety with a finite-rank subgroup is a finite union of cosets of connected algebraic subgroups. Equivalently, an irreducible variety in which such an intersection is dense is itself a coset; see also \cite[Theorem~8.1]{BDML}. The dense version gives the closure version by applying it to each irreducible component of the closure and restricting to its complement of the other components. We use the uniform version for a fixed finite-rank subgroup and a parametric family of algebraic subvarieties, as stated in \cite[Theorem~4.2]{Asl}.
+
+A surjective semiabelian homomorphism $q:G\to G'$ with connected kernel $D$ maps torsion points onto torsion points. Indeed, if $q(x)$ has order dividing $n$, then $nx\in D$; take $d\in D$ with $nd=nx$. The point $x-d$ is torsion. Thus inverse images of special cosets are special cosets for connected kernels. For arbitrary kernels their irreducible components are special cosets. The image of a special coset is special. Minimality consequently gives
+\begin{equation}\label{eq:functor}
+ q(S(W))=S(\overline{q(W)}),\qquad
+ q(H_W)=H_{\overline{q(W)}}.
+\end{equation}
+The second equality uses the connected directions. If $D\subset H_W$, then in addition
+\begin{equation}\label{eq:saturated}
+ S(W)=q^{-1}\bigl(S(\overline{q(W)})\bigr).
+\end{equation}
+In fact the right-hand side is irreducible and has the same dimension as the left. In what follows $q(G)$ may be used as target if the map is not surjective.
+
+An optimal $W$ is an irreducible component of $V\cap S(W)$: a larger component containing $W$ would have defect strictly less than $\delta(W)$. In particular it is also a component of $V\cap\wcl{W}$. The same reasoning shows that an optimal point $P$ cannot belong to any positive-dimensional coset $P+L$ contained in $V$: the special closure of this coset lies in $S(P)+L$, giving defect at most $\dim S(P)=\delta(P)$. This last argument requires an entire coset in $V$, not just an arbitrary finite intersection.
+
+\begin{lemma}[Fixed quotient, saturated special closure]\label{lem:strata}
+Fix $q:G\to G'$ with connected kernel $D$ and a subvariety $V\subset G$. There are finitely many pairs $(V_i,U_i)$, with $V_i\subset V$ closed irreducible and $U_i\subset V_i$ dense open, and with $B_i=\overline{q(V_i)}$, such that $q|_{U_i}:U_i\to q(U_i)$ is smooth and $q(U_i)$ is open in $B_i$. Every irreducible $W\subset V$ is contained in some $V_i$ and meets the corresponding $U_i$. If $W$ is optimal in $V$ and $D\subset H_W$, then for such a pair $Z=\overline{q(W)}$ is optimal in $B_i$, and $W$ is a component of $V_i\cap q^{-1}(Z)$.
+\end{lemma}
+\begin{proof}
+Choose $U$ for $V$ by generic smoothness in characteristic zero and the openness of a smooth morphism, shrinking the base to a nonempty open subset if necessary. Recur on each irreducible component of $V\setminus U$. The dimension decreases strictly, so the recursion produces finitely many pairs. If $W$ misses a chosen $U$, irreducibility places it in one component of the complement, proving the covering assertion.
+
+Optimality in $V$ implies optimality in any $V_i$ containing $W$. On the chosen smooth open let $r=\dim V_i-\dim B_i$. Any component $W_1$ of $V_i\cap q^{-1}(Z)$ containing $W$ is contained in $S(W)$ by \eqref{eq:saturated}, so $W_1=W$ by optimality. Since $W$ meets $U_i$, the fiber dimension theorem for the smooth map gives $\dim W=\dim Z+r$. More explicitly, the base change over $Z\cap q(U_i)$ is smooth of relative dimension $r$; each irreducible component has dimension $\dim Z+r$ because it dominates the irreducible base (smooth maps are open, and the generic point of each component lies in no other component). Now suppose $Z\subsetneq Z_1\subseteq B_i$ and $\delta(Z_1)\leq\delta(Z)$. Take a component $W_2$ of $V_i\cap q^{-1}(Z_1)$ containing $W$. It meets $U_i$, and hence $\dim W_2=\dim Z_1+r>\dim W$. By \eqref{eq:functor} and the special inverse image property,
+\[
+ \delta(W_2)\leq \delta(Z_1)+\dim D-r
+ \leq \delta(Z)+\dim D-r=\delta(W).
+\]
+This contradicts optimality. This is the connected-group instance of the known projection principle \cite[Lemma~8.3(1)]{BD}; the argument also identifies the relevant fiber components.
+\end{proof}
+
+\begin{corollary}\label{cor:fixed}
+If $E\subset G'$ is any set meeting the optimal-point set of each subvariety of $G'$ in a finite set, then $V$ has only finitely many optimal points $P$ with $D\subset H_P$ and $q(P)\in E$. More generally, if every subvariety of $G'$ has finitely many optimal subvarieties, then $V$ has finitely many optimal $W$ with $D\subset H_W$.
+\end{corollary}
+\begin{proof}
+Use the finitely many pairs of Lemma~\ref{lem:strata}; the projected optimal points or subvarieties form finite sets. Each inverse image intersected with $V_i$ has finitely many components, and $W$ must be one of these components.
+\end{proof}
+
+A finite-rank subgroup $E$ has the property in the first assertion. Indeed, by Mordell--Lang the closure of $B\cap E$ is a finite union of cosets contained in $B$. An optimal point cannot lie in any positive-dimensional coset in $B$ by the preceding defect calculation. Only the finitely many zero-dimensional cosets can contain such points. Notice that this proof needs neither a height inequality nor a field of definition for $B$.
+
+\section{Proof of projected finite-rank finiteness}
+\begin{lemma}[Largest abelian subgroup]\label{lem:abelian}
+Every semiabelian variety $G'$ has a largest abelian subvariety $J\subseteq G'$. Its map to the abelian quotient of $G'$ has finite kernel.
+\end{lemma}
+\begin{proof}
+Choose an abelian subvariety of largest dimension (the zero subgroup is allowed). The sum of two abelian subvarieties is connected and complete, being the image of their product, and thus is an abelian subvariety. Maximal dimension therefore implies that every other abelian subvariety is contained in the chosen one. An abelian subvariety has finite intersection with the torus, since the intersection is both complete and affine and hence is zero-dimensional.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:projected} for points]
+Let $q:G\to G'=G/T_0$ and let $\pi':G'\to A$ be the induced map. If $T_P=T_0$, the connected subgroup $q(H_P)$ is abelian: its torus has dimension zero, since the torus of a connected semiabelian subgroup $H$ is $(H\cap T)^0$. It lies in the largest abelian subvariety $J$ of $G'$ by Lemma~\ref{lem:abelian}. Since $q(S(P))$ is a torsion translate of $q(H_P)$, we can write
+\[
+ q(P)=j+t,\qquad j\in J(\C),\quad t\in G'(\C)_{\tor}.
+\]
+If $\pi(P)\in\Gamma$, then $\pi'(j)\in\Gamma+A(\C)_{\tor}$. Put
+\[
+ \Lambda=\{j\in J(\C):\pi'(j)\in\Gamma+A(\C)_{\tor}\}
+             +G'(\C)_{\tor}.
+\]
+The group $\Lambda$ has finite rank: restriction of $\pi'$ to $J$ has finite kernel, and adding torsion does not change rank. Crucially, this is one fixed group in the fixed quotient $G'$, independent of $P$ and of the abelian direction of $H_P$. We have $q(P)\in\Lambda$, and $T_0\subset H_P$. Apply Corollary~\ref{cor:fixed} with $D=T_0$ and $E=\Lambda$. This proves finiteness for points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:projected} for all dimensions]
+By \cite[Proposition~8.2]{BD}, every optimal $W$ is weakly optimal. By \cite[Theorem~9.2]{BD}, as $W$ varies in $V$ the connected direction $L_W$ of its weakly special closure ranges over a finite set of semiabelian subgroups. Fix one such direction $L$. Let $q_L:G\to G_L=G/L$. Then $q_L(W)=\{b\}$, $L\subset H_W$, and $b$ is optimal in one of the finitely many $B_i$ furnished by Lemma~\ref{lem:strata} for $q_L$.
+
+The torus of $G_L$ is $q_L(T)$ and its abelian quotient is $A/\pi(L)$. Write $\bar\pi:A\to A/\pi(L)$ for the latter quotient. By \eqref{eq:functor}, the special direction of $b$ is $q_L(H_W)$. Since $L\subset H_W$, the group-theoretic equality
+\[
+ q_L(H_W)\cap q_L(T)=q_L(H_W\cap T)
+\]
+holds: a common image can be represented by $h\in H_W$ and $t\in T$, in which case $h-t\in L\subset H_W$ and hence $t\in H_W\cap T$. Taking identity components gives
+\[
+ (H_b\cap q_L(T))^0=q_L(T_0).
+\]
+Here the image of the identity component equals the identity component of the image, since component groups of algebraic groups are finite. The abelian projection of $b$ belongs to $\bar\pi(\Gamma)$: choose a point of $\wcl W$ whose image in $A$ lies in $\Gamma$, and note that every point of $\wcl W$ has the same $q_L$-image. The group $\bar\pi(\Gamma)$ has finite rank. Thus the already proved point case applies in $G_L$ to each of the fixed varieties $B_i$, with prescribed toric direction $q_L(T_0)$. Only finitely many $b$ can arise. Each corresponding $W$ is a component of $V_i\cap q_L^{-1}(b)$ by Lemma~\ref{lem:strata}. Summing over the finite list of $L$ and $i$ proves the theorem.
+
+A torus of dimension zero or one has only finitely many connected subtori. This proves the remaining assertions.
+\end{proof}
+
+\begin{corollary}[Number fields]\label{cor:number}
+Suppose $G$ is defined over a number field $K$ and $\dim T\leq 1$. For any complex $V\subset G_\C$ only finitely many optimal $W$ have $\pi(\wcl W)\cap A(K)\ne\varnothing$. In particular there are only finitely many optimal points whose abelian projection is $K$-rational, without imposing any field-degree bound on the points of $G$.
+\end{corollary}
+\begin{proof}
+Apply Mordell--Weil to $A(K)$ and Theorem~\ref{thm:projected}. The argument makes no assumption that $V$ is defined over $K$.
+\end{proof}
+
+\begin{remark}[What an infinite family would force]
+With a fixed finite-rank projected group $\Gamma$, an infinite family as in Theorem~\ref{thm:projected} must involve infinitely many different $T_W$, even after discarding the directions $0$ and $T$. In particular a nonzero proper intermediate toric direction is essential to this obstruction. A bound on the \emph{dimension} of $T_W$ alone does not control its variation, since subtori of any intermediate dimension can have unbounded character-lattice complexity.
+\end{remark}
+
+\section{Uniform relative Galois degrees}
+This section works over a number field. We may enlarge it by a finite extension independent of the varying point and quotient. We explain this step explicitly.
+
+\begin{lemma}[Field of definition of connected subgroups]\label{lem:field}
+For a fixed semiabelian variety $G/K$, some finite extension $K_0/K$ defines all connected algebraic subgroups of $G_{\overline K}$.
+\end{lemma}
+\begin{proof}
+First split $T$ over a finite extension, so all its subtori are defined. Enlarge the field further so that a $\Z$-basis of the finitely generated group $\End(A_{\overline K})$ is defined. By Poincar\'e complete reducibility every abelian subvariety of $A_{\overline K}$ is the image of an endomorphism of $A_{\overline K}$ (a rational projector can be multiplied by an integer). Hence all those subvarieties are defined over $K_0$.
+
+For any connected subgroup $H$, both $D=(H\cap T)^0$ and $B=\pi(H)$ are now defined over $K_0$. The image of $H$ in $G/D$ is an abelian subvariety projecting onto $B$ with finite kernel. There is at most one abelian subvariety of $G/D$ projecting onto this particular $B$ with finite kernel: the sum of any two candidates is again abelian, projects onto $B$ and has finite kernel by Lemma~\ref{lem:abelian}, so has the same dimension as each candidate. The sum must equal both. It follows that the image of $H$ in $G/D$ is Galois invariant. It descends to $K_0$ by algebraic Galois descent, and so does its full inverse image $H$. This proves the lemma.
+\end{proof}
+
+For an algebraic point $P$, the connected group $H_P$ is the identity component of the algebraic closure of its cyclic subgroup. In fact this closure is an algebraic subgroup and its components are torsion cosets; its component containing $P$ is $S(P)$. Conversely any torsion coset containing $P$ is contained in a finite extension of its connected subgroup by torsion, an algebraic subgroup containing the cyclic subgroup. These observations give the claimed minimality and show that $S(P)$ and $H_P$ are defined over $\overline K$. In particular they can be used in Lemma~\ref{lem:field}. More generally the component property for optimal $W$ also shows that optimal subvarieties of a variety defined over $\overline K$ are themselves defined over $\overline K$ whenever their special closures are; for the semiabelian case those closures are torsion cosets of geometric connected subgroups (which descend under algebraically closed field extensions by the rigidity of abelian homomorphisms and the character description of subtori). We need only the point case for the field-degree proof.
+
+\begin{lemma}[Uniform torsion packets]\label{lem:packets}
+Fix a subvariety $B$ of a semiabelian variety $G'$ over $\C$. There is a constant $M(G',B)$ such that every translate $x+G'(\C)_{\tor}$ contains at most $M(G',B)$ points of $B$ that lie in no positive-dimensional coset contained in $B$.
+\end{lemma}
+\begin{proof}
+Apply the uniform finite-rank Mordell--Lang theorem \cite[Theorem~4.2]{Asl} to the algebraic family of translates $B-x$, with fixed finite-rank subgroup $G'(\C)_{\tor}$ of rank zero. The theorem bounds uniformly the number of maximal torsion cosets contained in each translate. A torsion point of $B-x$ that corresponds to a point lying on no positive-dimensional coset in $B$ is a zero-dimensional maximal torsion coset. Distinct such points are distinct maximal cosets, yielding the required bound. This is precisely where the coset-free hypothesis is used; a uniform bound on all torsion points in arbitrary translates would be false.
+\end{proof}
+
+\begin{proposition}[Finite intersection of the special subgroup with the kernel]\label{prop:transverse}
+Suppose all connected algebraic subgroups of $G'_{\overline K}$ are defined over $K$. Fix $B\subset G'$ over $K$. Let $g:G'\to Q$ be any homomorphism defined over $K$. If $p\in B(\overline K)$ is optimal in $B$ and $H_p\cap\ker g$ is finite, then
+\[
+ [K(p):K(g(p))]\leq M(G',B).
+\]
+\end{proposition}
+\begin{proof}
+For any $\sigma\in\Gal(\overline K/K(g(p)))$, write $p=\tau+h$ with $\tau$ torsion and $h\in H_p$. The subgroup $H_p$ is Galois invariant, so $\sigma p-p=h_1+t$ for $h_1\in H_p$ and $t$ torsion. Also $g(\sigma p-p)=0$, so $g(h_1)$ is torsion. Since $g|_{H_p}$ has finite kernel, $h_1$ is torsion: some positive multiple of it lies in the finite kernel, and a further multiple kills it. Hence
+\[
+ \sigma p\in p+G'(\C)_{\tor}.
+\]
+All conjugates lie in $B$ and are optimal in $B$ (Galois preserves special closures). As noted above, optimal points lie on no positive-dimensional coset contained in $B$. Lemma~\ref{lem:packets} bounds the number of distinct conjugates. Characteristic zero identifies this number with the field degree, proving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:degree}]
+Choose $K_0$ as in Lemma~\ref{lem:field}, enlarged to define $D$. Let $q:G\to G'=G/D$ be the fixed quotient. Under \eqref{eq:degreehyp}, $f$ factors as $g\circ q$ over $K_0$, and $H_{q(P)}=q(H_P)$ by \eqref{eq:functor}. Its intersection with $\ker g$ is finite: indeed $q^{-1}(H_{q(P)})=H_P$ since $D\subset H_P$, and $(H_P\cap\ker f)/D$ is finite by definition of $D$. All connected subgroups of $G'_{\overline K}$ are defined over $K_0$, since their inverse images under $q$ are connected subgroups of $G_{\overline K}$.
+
+Apply Lemma~\ref{lem:strata} to the fixed quotient $q$ and $V$. The finitely many pairs can be chosen over a single finite extension $K_1/K_0$: generic smoothness holds over this field, and the finitely many geometric components of exceptional complements and image closures are defined after finite extension. For any point $P$ in the theorem there is an index $i$ such that $P\in U_i$ and $p=q(P)$ is optimal in $B_i$. The point $P$ is a component of $V_i\cap q^{-1}(p)$ by the same lemma. Thus the relative dimension of $q|_{U_i}$ is zero, because a positive-dimensional smooth fiber through $P$ would contradict this component assertion. In particular the relevant maps $U_i\to q(U_i)$ are quasi-finite.
+
+The number of geometric points in a fiber of each such fixed quasi-finite finite-type map is uniformly bounded, say by $N_i$. For instance a quasi-finite separated morphism factors, by Zariski's Main Theorem, as an open immersion followed by a finite morphism, and a finite morphism has a uniform bound on the sizes of its geometric fibers over a quasi-compact base. Because $U_i$ and $q$ are defined over $K_1$, all conjugates of $P$ over $K_1(p)$ lie in $U_i\cap q^{-1}(p)$. We obtain
+\[
+ [K_1(P):K_1(p)]\leq N_i.
+\]
+Proposition~\ref{prop:transverse} in $G'$ for $B_i$, applied to the arbitrary $g$, gives
+\[
+ [K_1(p):K_1(f(P))]\leq M(G',B_i).
+\]
+Consequently
+\[
+ \begin{split}
+ [K(P):K(f(P))]&\leq [K_1(P):K(f(P))]\\
+ &\leq [K_1:K]\max_i\bigl(N_iM(G',B_i)\bigr),
+ \end{split}
+\]
+where the maximum uses just the indices with relative dimension zero. If there are no such indices the set of points in question is empty. All quantities are independent of the choice of $f$ and $P$. This proves \eqref{eq:degree}.
+
+For $f=\pi$ the connected intersection in \eqref{eq:degreehyp} is exactly $T_P$. In toric rank at most one it takes at most two values, so the maximum of the two constants suffices.
+\end{proof}
+
+\begin{remark}[Where uniformity is lost]\label{rem:nonuniform}
+Before the fixed quotient by $D$ the conjugates of $P$ over $K(f(P))$, after passing to the subgroup-defining field, lie in $P+D(\C)+G(\C)_{\tor}$, not necessarily in a torsion packet in $G$. This follows by reducing their differences modulo $D$ in the proof. The fixed quotient and its fixed finite collection of smooth strata are essential in the argument. If $D$ ranges over infinitely many subgroups, the varieties $B_i$, the constants $N_i$ and the torsion-packet constants in the quotients need not be uniform by anything proved here. In particular, it would be invalid to infer an absolute field-degree bound without controlling the degree of $f(P)$ itself.
+\end{remark}
+
+\section{A geometric reduction for mixed Shimura projections}
+The next statements concern distinguished morphisms in the sense of \cite{BD}. Their applicability to connected mixed Shimura varieties uses the distinguished-category axioms established there, in particular the results on special intersections and fibers, not an assumption that all mixed Shimura varieties have product structure. The following argument uses only three properties: images of special subvarieties are closed and special, irreducible components of inverse images of special subvarieties are special, and restrictions of distinguished maps to special subvarieties have equidimensional nonempty fibers of constant dimension. See \cite[Lemmas~6.7 and 7.4]{BD}. We continue to use the special defect and optimality. For a distinguished map $f:X\to Y$ and an irreducible $Z\subseteq X$ write $Z'=\overline{f(Z)}$ and define
+\[
+ k_f(Z)=\dim S(Z)-\dim S(Z'),\qquad
+ r_f(Z)=\dim Z-\dim Z',\qquad e_f(Z)=k_f(Z)-r_f(Z).
+\]
+Here $S$ denotes special closure in the respective ambient variety. The special image and inverse image properties imply $f(S(Z))=S(Z')$: the forward inclusion in one direction is minimality in $Y$; the other follows by taking the component of $f^{-1}(S(Z'))$ containing $Z$ and applying minimality in $X$. Thus equidimensionality implies $0\leq r_f(Z)\leq k_f(Z)$, and if $f$ has relative fiber dimension $m$, then $k_f(Z)\leq m$. There is an exact identity
+\begin{equation}\label{eq:defect}
+ \delta_X(Z)=\delta_Y(Z')+e_f(Z).
+\end{equation}
+
+\begin{proposition}[Residual drop of relative defect]\label{prop:residual}
+Let $f:X\to Y$ be a distinguished morphism with nonempty fibers of constant dimension $m$. Fix an irreducible $V\subset X$, and let $B=\overline{f(V)}$. Assume that $B$ has only finitely many optimal subvarieties in $Y$. Then there exists a dense open subset $V^\circ\subset V$ such that every proper optimal $W\subsetneq V$ meeting $V^\circ$ satisfies
+\begin{equation}\label{eq:drop}
+ k_f(V)-k_f(W)\ \geq\ 1+r_f(V)-r_f(W),\qquad r_f(W)\leq r_f(V).
+\end{equation}
+In particular if $k_f(V)\leq1$, the existence of such a $W$ forces
+\begin{equation}\label{eq:onedim}
+ k_f(V)=1,\quad k_f(W)=0,\quad r_f(V)=r_f(W)=0,
+ \quad \delta_Y(W')=\delta_Y(B).
+\end{equation}
+If $e_f(V)=0$, no such $W$ exists for any $m$.
+\end{proposition}
+\begin{proof}
+Let $E$ be the union of all proper optimal subvarieties of $B$. This is a proper closed subset by hypothesis. For an irreducible $Z\subset B$ with $\delta_Y(Z)<\delta_Y(B)$ there exists an optimal $Z_1$ of $B$ containing $Z$ with $\delta_Y(Z_1)\leq\delta_Y(Z)$: minimize the nonnegative integer defect among larger subvarieties containing $Z$, then maximize dimension among those of minimal defect. Such $Z_1$ is proper, so $Z\subset E$. In particular if $Z$ meets $B\setminus E$, its defect is at least $\delta_Y(B)$.
+
+Choose a dense smooth open for $f|_V$ over an open of $B$ using generic smoothness, as in Lemma~\ref{lem:strata}. Intersect it with $f^{-1}(B\setminus E)$ to obtain $V^\circ$, which is dense since $f|_V$ is dominant onto $B$ in the sense of dense image. For $W$ meeting this open, the generic relative dimension of $f|_W$ is at most $r_f(V)$, since over the chosen open it is contained in fibers of the smooth map of relative dimension $r_f(V)$. Also $W'$ meets $B\setminus E$. For proper optimal $W$, $\delta_X(W)\leq\delta_X(V)-1$. Applying \eqref{eq:defect} gives
+\[
+ \begin{split}
+ e_f(V)-e_f(W)&\geq 1+\delta_Y(W')-\delta_Y(B)\\
+ &\geq 1,
+ \end{split}
+\]
+which is \eqref{eq:drop}. If $k_f(V)\leq1$, both the left side of \eqref{eq:drop} and its right side must equal $1$: hence $k_f(V)=1$, $k_f(W)=0$ and $r_f(V)=r_f(W)$. But $r_f(W)\leq k_f(W)=0$. The earlier inequality for relative defects now also forces equality of the projected defects. Finally $e_f(W)\geq0$ rules out $e_f(V)=0$.
+\end{proof}
+
+\begin{corollary}[Reduction in relative dimension one]\label{cor:rankone}
+Suppose $m=1$ and the full optimal-finiteness statement holds for all subvarieties of $Y$. If optimal finiteness fails for some $V\subset X$, then there exists an irreducible $U\subseteq V$ with a Zariski-dense union of proper optimal subvarieties $W$ in $U$ such that all the equalities \eqref{eq:onedim} hold with $U$ in place of $V$.
+\end{corollary}
+\begin{proof}
+Among closed irreducible subvarieties of $V$ with infinitely many optimal subvarieties choose one of minimal dimension, say $U$. Apply Proposition~\ref{prop:residual} to $U$. The optimal subvarieties contained in the closed complement of $U^\circ$ are optimal in one of its irreducible components, so there are finitely many by the choice of $U$. Thus infinitely many proper optimal subvarieties meet $U^\circ$ and satisfy \eqref{eq:onedim}. Their union is dense: otherwise its proper closed closure has an irreducible component containing infinitely many of them, again contradicting the choice of $U$. Since $k_f(U)\leq m=1$, the proposition applies.
+\end{proof}
+
+This reduction is useful also for semiabelian extensions. Here is an elementary check that it excludes a class of nonsplit rank-one extensions, conditional on the abelian case when necessary.
+\begin{corollary}\label{cor:noabelian}
+Let $G$ have toric rank one and no nonzero abelian subvariety. If optimal finiteness holds in its abelian quotient $A$, then it holds in $G$. This conclusion is unconditional when $A$ is simple (or zero).
+\end{corollary}
+\begin{proof}
+For each connected $H\subset G$, either $T\subset H$ or $H$ is abelian; in the latter case $H=0$ by assumption. For optimal $W$ with $T\subset H_W$, apply the second assertion of Corollary~\ref{cor:fixed} to $\pi$. If $H_W=0$, $W$ is a torsion point, and there are finitely many optimal torsion points by the finite-rank assertion used there. This proves the first claim. In a simple abelian variety the only proper special subvarieties are torsion points. For a positive-dimensional $B\subsetneq A$ they cannot be dense by Mordell--Lang, and their number in $B$ is finite since no positive-dimensional proper coset exists. A proper optimal $W$ must have special closure different from $A$ (otherwise its defect exceeds $\delta(B)$). Hence it is a torsion point; $B=A$ itself has no proper optimal subvarieties since its defect is zero. This proves the simple case. The zero quotient is immediate. The corollary is a direct low-complexity application of known quotient and Mordell--Lang facts, not a claim of a new general rank-one case.
+\end{proof}
+
+
+\section{A complete finiteness result over an abelian coset}
+The residual case of Corollary~\ref{cor:rankone} can be eliminated unconditionally if the abelian image is weakly special. In fact the following argument works in arbitrary toric rank provided the relative defect is at most one. It uses a finite-rank characterization on the abelian base which does not follow simply from a bound on the dimension of special closures.
+
+\begin{lemma}[Minimum defect in an abelian coset]\label{lem:mincoset}
+Let $B=b_0+B_0\subset A$ be a coset in a complex abelian variety. Set $C=A/B_0$, let $u:A\to C$ be the quotient, and put $c=u(b_0)$. Define
+\[
+ \Gamma_B=\bigl\{a\in A(\C): [n]a=\phi(c)+t\text{ for some }n\geq1,
+ \ \phi\in\operatorname{Hom}(C,A),\ t\in A(\C)_{\tor}\bigr\}.
+\]
+This is a subgroup of finite rank, depending only on $A$ and $B$. For every irreducible $Z\subseteq B$,
+\[
+ \delta_A(Z)\geq\delta_A(B)=\dim S_C(c).
+\]
+Equality implies that $Z$ is a coset and that $Z\cap\Gamma_B\ne\varnothing$. More precisely, for any coset $Z\subseteq B$ equality holds if and only if $Z\cap\Gamma_B\ne\varnothing$. In particular
+\[
+ B\cap\Gamma_B=\{b\in B:\dim S_A(b)=\delta_A(B)\}.
+\]
+\end{lemma}
+\begin{proof}
+The group $\operatorname{Hom}(C,A)$ is finitely generated as a $\Z$-module. Evaluation at $c$ gives a finitely generated subgroup, and $\Gamma_B$ is its division hull after adding torsion. Its rank is finite. Write $S_C(c)=\tau_C+H_c$ and $S_A(Z)=\tau+H$. By \eqref{eq:functor} we have $u(H)=H_c$. Let $E=(H\cap B_0)^0$. Every component of $S_A(Z)\cap u^{-1}(c)$ is a coset of $E$ and has dimension $\dim E$. Thus
+\[
+ \delta_A(Z)=\dim H_c+\dim E-\dim Z\geq\dim H_c.
+\]
+For $Z=B$, the direction of $S_A(B)$ contains $B_0$, so equality holds by \eqref{eq:saturated}. Equality for general $Z$ implies that $Z$ is a whole coset of $E$, being closed and irreducible of the same dimension as the component containing it.
+
+Assume equality and choose $z\in Z$, $z=\tau+h$ with $h\in H$. Poincar\'e complete reducibility applied inside $H$ gives an abelian subvariety $J\subset H$ such that $H=E+J$ and $E\cap J$ is finite. Then $u|_J:J\to H_c$ is an isogeny: it is surjective, and its kernel is finite because the connected kernel of $u|_H$ is $E$. Decompose $h=e+j$ and replace $z$ by $z'=z-e\in Z$, so $z'=\tau+j$. There is a homomorphism $v:H_c\to J$ inverse to $u|_J$ up to multiplication by a positive integer $m$. There is also a homomorphism $w:C\to H_c$ restricting to multiplication by some positive integer $l$ on $H_c$, again by complete reducibility (a rational projector can be multiplied by an integer). The composition $\phi:C\xrightarrow{w}H_c\xrightarrow{v}J\hookrightarrow A$ satisfies
+\[
+ \phi(u(j))=[ml]j.
+\]
+If $H_c=0$, take $J=0$, $\phi=0$, and $m=l=1$, so the same equation holds. Since $c=u(j)+u(\tau)$ and $\tau$ is torsion, $[ml]z'-\phi(c)$ is torsion. Hence $z'\in\Gamma_B$. No choice of $J$, $E$ or torsion representative is required in the definition of $\Gamma_B$.
+
+Conversely, if $a\in B\cap\Gamma_B$, the equation in the definition and the special image property imply $\dim S_A(a)\leq\dim S_C(c)$: multiplication by a nonzero integer and torsion translation preserve the dimension of a special closure, and a homomorphic image cannot increase it. The reverse inequality follows from $u(a)=c$. Now if a coset $Z=a+E'$ in $B$ meets $\Gamma_B$, its special closure is contained in $S_A(a)+E'$, giving $\delta_A(Z)\leq\dim S_A(a)=\dim S_C(c)$. The first inequality in the proof gives equality. This proves all assertions.
+\end{proof}
+
+\begin{theorem}[Relative defect at most one over a coset]\label{thm:coset}
+Let $G$ be any complex semiabelian variety and $V\subset G$. Suppose that $B=\overline{\pi(V)}$ is a coset in its abelian quotient and
+\[
+ e_\pi(V)=\dim (H_V\cap T)^0-\bigl(\dim V-\dim B\bigr)\leq1.
+\]
+Then $V$ has only finitely many optimal subvarieties. In particular this conclusion holds for every such $V$ when the toric rank of $G$ is at most one. No field-of-definition assumption or conjecture in the abelian base is required.
+\end{theorem}
+\begin{proof}
+For a proper optimal $W\subsetneq V$, put $Z=\overline{\pi(W)}$. By \eqref{eq:defect} and Lemma~\ref{lem:mincoset},
+\[
+ \delta_X(W)=\delta_A(Z)+e_\pi(W)\geq\delta_A(B)+e_\pi(W),\qquad e_\pi(W)\geq0.
+\]
+On the other hand $\delta_X(W)\leq\delta_X(V)-1\leq\delta_A(B)$. Thus $\delta_A(Z)=\delta_A(B)$ and $e_\pi(W)=0$. In particular $Z$ is a coset meeting the single fixed finite-rank subgroup $\Gamma_B$ of Lemma~\ref{lem:mincoset}, so $\pi(\wcl W)$ meets $\Gamma_B$ (it is a closed coset containing $Z$).
+
+The condition $e_\pi(W)=0$ also removes the variation of the toric directions. Since the fibers of $W$ are contained in fibers of its weakly special closure $w+L_W$, we have
+\[
+ \dim W-\dim Z\leq\dim (L_W\cap T)^0\leq\dim (H_W\cap T)^0.
+\]
+The outer terms coincide because $e_\pi(W)=0$. The connected inclusions therefore give $T_W=(L_W\cap T)^0$. By \cite[Proposition~8.2 and Theorem~9.2]{BD}, the directions $L_W$ range over a fixed finite set. Hence so do $T_W$. Now Theorem~\ref{thm:projected} with $\Gamma=\Gamma_B$ shows that only finitely many proper optimal $W$ exist. Adding $V$ itself completes the proof. In toric rank at most one the bound on $e_\pi(V)$ is automatic.
+\end{proof}
+
+\begin{remark}
+The case $e_\pi(V)=0$ has no proper optimal subvarieties by the same inequalities. For $B$ itself special and $e_\pi(V)\leq1$, proper optimal subvarieties have defect zero, so the finiteness conclusion is also immediate from Manin--Mumford. The proof of Theorem~\ref{thm:coset} allows a non-torsion translate $B$ and arbitrary extension classes. Its finite-rank mechanism is an abelian complete-reducibility argument; no complete reducibility of the semiabelian extension is assumed.
+\end{remark}
+
+\begin{proposition}[Why arbitrary projected varieties cannot replace cosets]\label{prop:counter}
+Let $E_0$ be a complex elliptic curve and $B\subset E_0^2$ an irreducible curve contained in no coset of a proper connected algebraic subgroup. Then $B$ contains infinitely many points $b$ with $\delta_{E_0^2}(b)=\delta_{E_0^2}(B)=1$. No finite-rank subgroup of $E_0^2(\C)$ contains all these points.
+\end{proposition}
+\begin{proof}
+Let $C_1$ be the smooth projective normalization of $B$, with the two nonconstant maps $p_i:C_1\to E_0$ given by projection. For positive integers $n$, put $h_n=[n]p_1-p_2$. These maps are nonconstant except for at most one $n$: the difference of two constant such maps would make a nonzero multiple of $p_1$ constant. Fix a nonzero holomorphic invariant one-form $\omega$ on $E_0$. The pullback $h_n^*\omega=n p_1^*\omega-p_2^*\omega$ has squared norm (the integral of $i\alpha\wedge\overline\alpha$) a quadratic polynomial in $n$ with positive leading coefficient. The change-of-variables formula for a nonconstant map of compact Riemann surfaces gives
+\[
+ \deg(h_n)=\frac{\int_{C_1}i h_n^*\omega\wedge\overline{h_n^*\omega}}
+ {\int_{E_0}i\omega\wedge\overline\omega},
+\]
+so $\deg(h_n)$ is unbounded.
+
+If the union of $h_n^{-1}(0)$ were finite (over the nonconstant $h_n$), at each point of this union the local multiplicity of $h_n$ over zero would be bounded for all but at most one $n$. Indeed choose local holomorphic lifts $u_i$ of $p_i$ to the uniformization of $E_0$. Subtract their respective values at the point; the first nonzero Taylor coefficient of the pair of series is a pair $(a_1,a_2)\ne(0,0)$ in some fixed degree $k\geq1$. The coefficient of degree $k$ in $n(u_1-u_1(0))-(u_2-u_2(0))$ is $na_1-a_2$, nonzero except possibly for one $n$. This determines the local multiplicity whenever the point lies in $h_n^{-1}(0)$. After omitting finitely many $n$, the degrees would then be bounded by the sum of these fixed multiplicities, a contradiction. The normalization has finite fibers, so the points $b\in B$ on the graphs $\{(x,[n]x)\}$ are infinite in number.
+
+The graph is a connected one-dimensional subgroup. All its nontorsion points have special closure equal to that subgroup, since a proper connected subgroup of it has dimension zero. By Manin--Mumford only finitely many points of $B$ are torsion, because $B$ is not a coset. Thus infinitely many graph points have defect $1$. Also $S(B)=E_0^2$ and $\dim B=1$, giving the asserted equality of defects. By Mordell--Lang any fixed finite-rank subgroup meets the noncoset curve $B$ in finitely many points. This proves the obstruction to extending Lemma~\ref{lem:mincoset} to arbitrary irreducible $B$.
+\end{proof}
+
+The last proposition does not give a counterexample to Zilber--Pink: these base points have \emph{equal}, not smaller, defect than $B$. It rules out a particular proposed uniformization of the residual projected loci by a single finite-rank group. Any argument applying that mechanism to general projected varieties must first use additional information from the lifting variety.
+
+\section{Implication chain and precise unresolved steps}
+For clarity, the full target is the finiteness of maximal atypical components for every irreducible $V$ in every semiabelian or mixed Shimura variety. Optimal finiteness in all such ambients implies this formulation. Indeed, if $W$ is a maximal atypical component of $V\cap R$ for special $R$, then $W$ is a component of $V\cap S(W)$ and
+\[
+ \delta(W)\leq\dim R-\dim W<\dim X-\dim V.
+\]
+If a larger $Z\subseteq V$ had $\delta(Z)\leq\delta(W)$, an irreducible component of $V\cap S(Z)$ containing $Z$ would have defect at most $\delta(Z)$ and would be a strictly larger atypical component. This contradicts maximality. Thus every maximal atypical component is optimal.
+
+A sufficient universal statement is the following non-density assertion: for every connected mixed Shimura variety $X$ and every irreducible $V\subset X$, the union of proper optimal subvarieties of $V$ is contained in a proper closed subset. If this assertion holds, noetherian induction on dimension, applying it to components of the proper subset and noting that optimality passes to smaller containing varieties, gives full optimal finiteness in all connected mixed Shimura varieties. It also implies Pink's mixed-Shimura non-density conjecture for a Hodge-generic $V$: a point on a special subvariety of codimension greater than $\dim V$ has defect smaller than $\delta(V)$ and is contained in a proper optimal subvariety, by the minimization argument of Proposition~\ref{prop:residual}.
+
+The current version of Gu--Huang \cite[Theorem~7.12, version 3]{GH} shows that this latter mixed-Shimura non-density conjecture implies semiabelian non-density, via the universal semiabelian scheme and a classification of its special subvarieties. This corrects an earlier reduction in Pink's manuscript \cite{Pink}; it does not use a naive identification of special subvarieties with relative subgroup schemes. The semiabelian weak-finiteness theorem \cite[Theorem~9.3]{BD} and the equivalence of formulations \cite[Theorem~12.4]{BD} then imply semiabelian optimal finiteness. Thus the universal proper-optimal non-density statement for connected mixed Shimura varieties would suffice for the full target. This chain does not require asserting axiom (A5) for every mixed Shimura variety. The asserted statement at the start of the chain is unproved here.
+
+The specific remaining gaps are as follows.
+\begin{enumerate}
+\item Theorem~\ref{thm:projected} applies to finite-rank projected groups. All algebraic points of an abelian variety do not form a finite-rank group in general. Even an a priori bound on their field degrees would not by itself place them in a fixed finite-rank subgroup. The use of Mordell--Lang in the proof cannot simply be made uniform over all such groups.
+\item In Theorem~\ref{thm:degree}, uniformity over the relative intersection $D$ is not established. The proof does give uniformity over all quotient maps with the same $D$. If toric rank exceeds one, infinitely many different intermediate toric directions can occur; neither weak finiteness of $L_W$ nor a dimension bound on $T_W$ controls their lattice heights. Even in rank one the upper bound on relative degree does not supply a lower bound for the absolute degree in terms of special-closure complexity.
+\item In the conditional rank-one projection reduction, the outstanding case is precisely $k_f(U)=1$, $r_f(U)=0$, and proper optimal $W$ with $k_f(W)=r_f(W)=0$ and $\delta_Y(W')=\delta_Y(U')$. The projected loci are not necessarily optimal; finiteness of optimal loci in $Y$ does not exclude a dense set of loci with defect equal to that of $U'$. This residual case includes, in the split semiabelian rank-one setting, subvarieties generically finite over their abelian projections with special subgroups of the points avoiding the torus. In that split setting their toric coordinates are torsion, but the abelian projections may vary outside every fixed finite-rank subgroup. Theorem~\ref{thm:coset} eliminates the case in which the abelian image is a coset; Proposition~\ref{prop:counter} proves that equal-defect points on an arbitrary noncoset abelian curve cannot all be captured in a fixed finite-rank subgroup. No contradiction follows for general lifting varieties.
+\end{enumerate}
+The concrete next objective in relative dimension one is a non-density theorem for these residual, generically finite loci, uniform in the varying special closures on the base. Such a theorem combined with optimal finiteness in the base would give optimal finiteness in the source by Corollary~\ref{cor:rankone}. Higher-dimensional fibers and the pure Shimura case would still require further arguments. In the arithmetic direction, a bound on special-closure complexity for projected points outside the proper base optimal loci, rather than another bound on relative lifting degree, is what the rank-one residual case requires. We make no claim that either objective is achieved.
+
+\section{Relation to established work and checks}
+The weak closure directions and the saturated-special projection argument are due to Barroero--Dill \cite[Proposition~8.2, Lemma~8.3, Theorem~9.2]{BD}. Aslanyan \cite{Asl} and the later distinguished-category treatment \cite{BDML} already combine weakly special finiteness with finite-rank Mordell--Lang to study atypical loci under a finite-rank or $\Sigma$-orbit restriction in the ambient variety. The projected restriction here is different: its inverse image is not a finite-rank subgroup of the ambient group. The new deduction uses the largest abelian subgroup of a quotient by the specified toric direction to recover an actual finite-rank group. The degree bound uses the known uniform finite-rank theorem only for the fixed translate family; it does not assume uniformity across varying semiabelian quotients. The additional coset-image case uses only the established complete reducibility of abelian varieties and the preceding finiteness theorem, and the obstruction for noncoset curves uses ordinary intersection degrees. These deductions are recorded for reuse, without asserting that no equivalent formulations exist in the literature.
+
+Several boundary cases test the hypotheses. With $T=0$, Theorem~\ref{thm:projected} recovers finite-rank finiteness via the known quotient and Mordell--Lang results. With $A=0$, its fixed-direction restriction is indispensable to the argument, so it is not a proof of toric Zilber--Pink. With $D=0$, Theorem~\ref{thm:degree} reduces to Proposition~\ref{prop:transverse}; with $D$ of positive dimension it also uses quasi-finiteness on fixed strata. Dropping optimality invalidates that latter step: a point on a positive-dimensional component of a fiber lying in its special closure need not be isolated. For mixed Shimura morphisms the relative-defect identity uses equidimensionality of fibers on special closures, not merely equidimensionality on the ambient source. Finally, the inequality in Proposition~\ref{prop:residual} is one-sided and cannot be reversed to obtain optimality of a lift or of its image. These distinctions are necessary for the stated conclusions.
+
+\begin{thebibliography}{9}
+\bibitem{Asl} V. Aslanyan, \emph{Some remarks on atypical intersections}, Proc. Amer. Math. Soc. \textbf{149} (2021), 4649--4660. \href{https://doi.org/10.1090/proc/15611}{doi:10.1090/proc/15611}; \href{https://arxiv.org/abs/1905.00827v3}{arXiv:1905.00827v3}.
+\bibitem{BD} F. Barroero and G. A. Dill, \emph{Distinguished categories and the Zilber--Pink conjecture}, Amer. J. Math. \textbf{147} (2025), 715--778. \href{https://doi.org/10.1353/ajm.2025.a961345}{doi:10.1353/ajm.2025.a961345}; \href{https://arxiv.org/abs/2103.07422v4}{arXiv:2103.07422v4}. The theorem numbering used here is that of version 4.
+\bibitem{BDML} F. Barroero and G. A. Dill, \emph{Hecke orbits and the Mordell--Lang conjecture in distinguished categories}, J. Number Theory \textbf{287} (2026), 154--190. \href{https://doi.org/10.1016/j.jnt.2026.01.004}{doi:10.1016/j.jnt.2026.01.004}; \href{https://arxiv.org/abs/2401.11193v2}{arXiv:2401.11193v2}.
+\bibitem{GH} K. Gu and C. Huang, \emph{On special subvarieties of the universal semi-abelian scheme and Zilber--Pink conjectures}, \href{https://arxiv.org/abs/2410.17755v3}{arXiv:2410.17755v3}, revised 14 September 2026. Version 3 is used because the authors explicitly correct an earlier statement.
+\bibitem{McQ} M. McQuillan, \emph{Division points on semi-abelian varieties}, Invent. Math. \textbf{120} (1995), 143--160. \href{https://geodesic.mathdoc.fr/item/IM_1995__120_2_144272/}{Bibliographic record}.
+\bibitem{Pink} R. Pink, \emph{A common generalization of the conjectures of Andr\'e--Oort, Manin--Mumford, and Mordell--Lang}, unpublished manuscript (2005). \href{https://people.math.ethz.ch/~pink/ftp/AOMMML.pdf}{Author's manuscript}.
+\end{thebibliography}
+\end{document}

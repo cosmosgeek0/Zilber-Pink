@@ -2,9 +2,9 @@
 
 ## Projection and finiteness in semiabelian varieties
 
-[Read the paper (PDF, 57 pages)](zilber-pink-projection-reductions.pdf) · [LaTeX source](zilber-pink-projection-reductions.tex)
+[Read the paper (PDF, 68 pages)](zilber-pink-projection-reductions.pdf) · [LaTeX source](zilber-pink-projection-reductions.tex)
 
-The paper combines a Frobenius lift with [Yu’s refined logarithmic estimate](https://doi.org/10.1007/s11511-013-0106-x) to control dependence on field degree at fixed primes. The curve-fiber theorem concerns optimal points over torsion in arbitrary toric rank, for data defined over the algebraic numbers. The surface argument leaves anomalous pencils and anomalous surfaces unresolved.
+A Frobenius lift and [Yu’s refined estimate](https://doi.org/10.1007/s11511-013-0106-x) control field-degree dependence at every fixed prime. For data defined over the algebraic numbers, the curve-fiber theorem treats optimal points over torsion in arbitrary toric rank. The paper also treats certain surface families. Small parameter heights and general anomalous surfaces remain open.
 
 ## First working paper
 

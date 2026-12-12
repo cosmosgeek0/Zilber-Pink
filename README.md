@@ -2,9 +2,9 @@
 
 ## Projection and finiteness in semiabelian varieties
 
-[Read the paper (PDF, 30 pages)](zilber-pink-projection-reductions.pdf) · [LaTeX source](zilber-pink-projection-reductions.tex)
+[Read the paper (PDF, 45 pages)](zilber-pink-projection-reductions.pdf) · [LaTeX source](zilber-pink-projection-reductions.tex)
 
-The paper bounds relative degrees of optimal lifts and proves finiteness for specified classes of subvarieties. The extension treats varying kernels of dimension at most two and gives a subpower estimate in higher dimension. The height argument covers toric rank at most three and yields a finiteness result when the abelian quotient is multiplicity-free. The general intermediate-rank height bound remains open.
+The paper bounds relative degrees of optimal lifts and proves finiteness for specified classes of subvarieties. The extension treats varying kernels of dimension at most two and gives a subpower estimate in higher dimension. For curve fibers over torsion points, a norm argument treats finite intersections of special and weak toric directions in arbitrary rank. The manuscript also gives a finiteness argument through toric rank four for algebraically defined ambient groups with multiplicity-free abelian quotient. The general intermediate-rank height bound remains open.
 
 ## First working paper
 

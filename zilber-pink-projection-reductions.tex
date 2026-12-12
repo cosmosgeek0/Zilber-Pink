@@ -20,13 +20,13 @@
 \newcommand{\im}{\operatorname{im}}
 \newcommand{\Gal}{\operatorname{Gal}}
 \newcommand{\End}{\operatorname{End}}
-\title{Optimal subvarieties under semiabelian projections:\\ finite-rank and relative Galois-degree bounds}
+\title{Optimal subvarieties under semiabelian projections:\\ uniformity and finite-rank descent}
 \author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
 \date{12 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $G$ be a semiabelian variety with torus $T$ and abelian quotient $A$, and let $V\subset G$ be irreducible. We prove finiteness of the optimal subvarieties whose special subgroup has prescribed connected intersection with $T$ and whose weakly special closure projects to a coset meeting a fixed finite-rank subgroup of $A(\C)$. In toric rank at most one no prescription of the toric direction is needed. We characterize the minimum-defect cosets inside an abelian coset by a single finite-rank subgroup, and deduce full optimal finiteness for varieties with weakly special abelian image and relative defect at most one, in arbitrary toric rank. Over a number field we also obtain a uniform bound on the relative field degree of optimal points under arbitrary quotient homomorphisms for which the connected intersection of the kernel with the point's special subgroup is fixed. In particular all optimal points in toric rank one have bounded relative degree over their abelian projections. These results use finite-rank Mordell--Lang, its uniform version, and the weak-finiteness and projection results of Barroero--Dill. We give a conditional dimension reduction for distinguished morphisms, including mixed Shimura projections of relative dimension one, and identify its remaining generically finite case. The full Zilber--Pink conjecture is not proved.
+For a semiabelian variety $G$ and an irreducible subvariety $V$, we study the connected intersection $D$ of the special subgroup of an optimal point with the kernel of a quotient homomorphism $f$. Over a number field $K$, the relative degree is uniformly bounded when $D$ is fixed, even for varying $f$, and for any fixed $f$ with kernel of dimension at most two. Using a strict quotient inequality forced by optimality and a uniform logarithmic counting argument, we prove, for every $\epsilon>0$, a relative-degree bound $[K(P):K(f(P))]\ll_\epsilon (\deg D\,[K(f(P)):K])^\epsilon$ with varying $D$ and $f$; over the full torsion field the base degree can be omitted. In particular, bounded-height optimal points are finite. A separate descent, over $\C$, captures the lifts of points in any fixed finite-rank projected group inside $D$ plus one fixed finite-rank subgroup of $G$, whenever $D$ is toric. For fixed toric-kernel projections with generic relative dimension at least the kernel dimension minus one, the possible optimal directions themselves form a finite list, giving projected finite-rank finiteness. We retain the full optimal-finiteness theorem for varieties with abelian coset image and relative defect at most one, and the conditional mixed Shimura reduction in relative dimension one. We identify the remaining moving-direction and height obstructions; the full Zilber--Pink conjecture is not established.
 \end{abstract}
 \noindent\textbf{Scope and credits.} This note concerns the problem MathDB \#316098. The mathematical exploration, proofs, checking and manuscript drafting received substantial assistance from OpenAI's ChatGPT. The email addresses above are the contacts. No claim of priority or independent peer review is made. All conclusions below are deductions from the indicated established inputs, apart from statements expressly identified as conditional or open.
 
@@ -59,7 +59,7 @@ we have
 The constant does not depend on $f$, $Q$ or $H_P$. The assertion permits disconnected kernels. In particular, for $\pi:G\to A$ and toric rank at most one, a single constant bounds the relative degrees of all algebraic optimal points.
 \end{theorem}
 
-The point of Theorem~\ref{thm:projected} is that $\pi^{-1}(\Gamma)$ will ordinarily have infinite rank; one cannot directly apply Mordell--Lang to it. The point of Theorem~\ref{thm:degree} is to separate variation of quotient maps from variation of their connected intersection with the special subgroup. The bound is an upper bound on a relative degree, not a large-orbit lower bound. Both theorems will be proved using general semiabelian geometry, with no splitting assumption.
+The point of Theorem~\ref{thm:projected} is that $\pi^{-1}(\Gamma)$ will ordinarily have infinite rank; one cannot directly apply Mordell--Lang to it. The point of Theorem~\ref{thm:degree} is to separate variation of quotient maps from variation of their connected intersection with the special subgroup. The bound is an upper bound on a relative degree, not a large-orbit lower bound. Both theorems will be proved using general semiabelian geometry, with no splitting assumption. Section~\ref{sec:vary} treats the varying direction quantitatively and removes it in small kernel dimension or large generic relative dimension. Section~\ref{sec:integral} constructs one finite-rank lifting group for all toric directions.
 
 \section{Geometric facts about quotients and optimality}
 We record the needed known inputs and elementary reductions. We use the finite-rank Mordell--Lang theorem of McQuillan \cite{McQ} in the following form: the Zariski closure of the intersection of a subvariety of a semiabelian variety with a finite-rank subgroup is a finite union of cosets of connected algebraic subgroups. Equivalently, an irreducible variety in which such an intersection is dense is itself a coset; see also \cite[Theorem~8.1]{BDML}. The dense version gives the closure version by applying it to each irreducible component of the closure and restricting to its complement of the other components. We use the uniform version for a fixed finite-rank subgroup and a parametric family of algebraic subvarieties, as stated in \cite[Theorem~4.2]{Asl}.
@@ -209,7 +209,228 @@ For $f=\pi$ the connected intersection in \eqref{eq:degreehyp} is exactly $T_P$.
 \end{proof}
 
 \begin{remark}[Where uniformity is lost]\label{rem:nonuniform}
-Before the fixed quotient by $D$ the conjugates of $P$ over $K(f(P))$, after passing to the subgroup-defining field, lie in $P+D(\C)+G(\C)_{\tor}$, not necessarily in a torsion packet in $G$. This follows by reducing their differences modulo $D$ in the proof. The fixed quotient and its fixed finite collection of smooth strata are essential in the argument. If $D$ ranges over infinitely many subgroups, the varieties $B_i$, the constants $N_i$ and the torsion-packet constants in the quotients need not be uniform by anything proved here. In particular, it would be invalid to infer an absolute field-degree bound without controlling the degree of $f(P)$ itself.
+Before the fixed quotient by $D$ the conjugates of $P$ over $K(f(P))$, after passing to the subgroup-defining field, lie in $P+D(\C)+G(\C)_{\tor}$, not necessarily in a torsion packet in $G$. This follows by reducing their differences modulo $D$ in the proof. The fixed quotient and its fixed finite collection of smooth strata are essential in the argument. If $D$ ranges over infinitely many subgroups, the fixed-quotient argument alone provides no uniform bounds for the $B_i$, $N_i$ and torsion-packet constants. Section~\ref{sec:vary} gives a different approach, uniform in the direction up to a subpower complexity factor, and a constant bound in small kernel dimension. In particular, it would be invalid to infer an absolute field-degree bound without controlling the degree of $f(P)$ itself.
+\end{remark}
+
+\section{Uniformity when the kernel direction varies}
+\label{sec:vary}
+We give a second approach to Theorem~\ref{thm:degree}, with the connected direction $D$ now allowed to vary. Its geometric input is strictly stronger than isolation in one special intersection. There are no height hypotheses in the counting and relative-degree theorems below. In this section an algebraic family may have reducible or empty fibers; optimality itself is always considered in the irreducible variety specified.
+
+\begin{lemma}[Strict quotient inequality]\label{lem:strict}
+Let $P$ be an optimal point of $V\subset G$, and $D\subset H_P$ a connected subgroup. Write $q_D:G\to G/D$. For every positive-dimensional irreducible $W\subset V$ containing $P$,
+\begin{equation}\label{eq:strict}
+ \dim q_D(L_W)>\dim W.
+\end{equation}
+In fact $H_W=H_P+L_W$. If $W$ is contained in a fiber of a homomorphism $f$ and $D=(H_P\cap\ker f)^0$, then
+\begin{equation}\label{eq:strictfiber}
+ \dim W<\dim L_W-\dim(L_W\cap D)\leq\dim\ker f-\dim D.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The special coset $S(P)+L_W$ contains $W$, since $W\subset P+L_W$. Conversely $H_W$ contains both $H_P$ and $L_W$: $S(W)$ contains $S(P)$ and is a weak coset containing $W$. This proves the equality of connected directions. Strict optimality gives
+\[
+ 0<\delta(W)-\delta(P)=\dim L_W-\dim(L_W\cap H_P)-\dim W.
+\]
+The left quotient in \eqref{eq:strict} has dimension at least $\dim L_W-\dim(L_W\cap H_P)$. For a fiber of $f$, the minimal weak direction $L_W$ is contained in $(\ker f)^0$, so $\dim(L_W\cap H_P)=\dim(L_W\cap D)$. This proves \eqref{eq:strictfiber}.
+\end{proof}
+
+\begin{theorem}[Uniformity for small-dimensional kernels]\label{thm:ranktwo}
+Fix a $K$-defined homomorphism $f:G\to Q$ and $V\subset G$ over a number field $K$. The relative degrees $[K(P):K(f(P))]$ of algebraic optimal points are uniformly bounded if $\dim\ker f\leq 2$. In particular, this conclusion holds for the abelian projection of any fixed semiabelian variety of toric rank at most two.
+
+More generally, a uniform bound holds among points $P$ for which every positive-dimensional irreducible component $W$ of the fiber $V\cap f^{-1}(f(P))$ containing a relative conjugate of $P$ satisfies $\dim L_W-\dim W\leq1$. This condition involves the actual fiber, not the dimension of the ambient kernel.
+\end{theorem}
+\begin{proof}
+If $D=0$, Theorem~\ref{thm:degree} already supplies a constant independent of $f$. If $D\ne0$ and $\dim\ker f\leq2$, \eqref{eq:strictfiber} rules out any positive-dimensional component of the fiber through $P$. The point is isolated in the fiber, and every conjugate over $K(f(P))$ has the same property. The number of isolated points in fibers of a fixed algebraic map is bounded uniformly, for example by uniform finiteness of zero-dimensional connected components in the associated real semialgebraic family. This proves the first assertion, including disconnected kernels.
+
+For the general assertion enlarge $K$ by the fixed extension of Lemma~\ref{lem:field} and denote the relative conjugates over the enlarged projected field by $P_j$. They are optimal in $V$ and have the same $H_P$. Their pairwise differences belong to $D+G(\C)_{\tor}$: kill the torsion parts of their special translates and then the finite component group of $H_P\cap\ker f$. If $P_i,P_j$ lie on the same positive-dimensional component $W$ of their common fiber, their difference also belongs to $L_W$. By \eqref{eq:strictfiber} and the hypothesis, $\dim(L_W\cap D)=0$. Consequently each difference in $L_W\cap(D+G_{\tor})$ is torsion (a multiple lies in the finite group $L_W\cap D$). The conjugates on this component form a torsion packet in $V$, and all are coset-free in $V$ by optimality. Lemma~\ref{lem:packets} bounds their number uniformly. A zero-dimensional component contributes at most one point. A fixed algebraic family of fibers has uniformly bounded numbers of geometric irreducible components (by stratification, or a uniform degree bound in fixed projective charts). Summing the packet bounds over those components and multiplying by the fixed field-extension degree proves the assertion.
+\end{proof}
+
+\subsection{Counting in a fixed group, uniformly in the subgroup}
+Fix a projective compactification $\overline G$ and a very ample line bundle $L$ on it, using the degree convention of \cite[Sections 2.2 and 4.1]{BKS}. For connected $D\subset G$ write $B(D)=\max(1,\deg_L\overline D)$. Constants may depend on this choice; changing fixed ample polarizations does not affect the subpower conclusions. We use the term ``strict points for $D$'' only for the following explicit condition.
+
+\begin{theorem}[Geometric subpower bound]\label{thm:subpowergeom}
+Fix a complex semiabelian variety $G$ and a definable family $(X_a)$ of closed algebraic subsets of $G$, definable in $\mathbb R_{\mathrm{an},\exp}$. For any connected algebraic subgroup $D\subset G$ and $N\geq1$, consider the points $x\in X_a$ with
+\begin{enumerate}
+ \item $q_D(x)$ torsion of order at most $N$;
+ \item for every positive-dimensional irreducible closed $U\subseteq X_a$ containing $x$, $\dim q_D(L_U)>\dim U$.
+\end{enumerate}
+For every $\epsilon>0$ their number is at most
+\begin{equation}\label{eq:subpowergeom}
+ C_{G,L,(X_a),\epsilon}\,(B(D)N)^\epsilon.
+\end{equation}
+The constant is independent of $a,D,N$. In particular, with the same type of constant, the number of strict points in any single coset $c+D$ is at most $C_{\epsilon}B(D)^\epsilon$ (apply the assertion to the enlarged family of translates $X_a-c$).
+\end{theorem}
+\begin{proof}
+We use three established analytic inputs. Barroero--K\"uhne--Schmidt \cite[Lemma~4.3]{BKS} prove definability of the exponential on a fundamental set of $G$ in $\mathbb R_{\mathrm{an},\exp}$. Their Lemma~2.4 supplies a basis of the period lattice of any connected subgroup $D$ with norm bounded by a fixed constant times $B(D)$; the projection of $\operatorname{Lie}(D)$ onto the real span of the ambient period lattice is the real span of the periods of $D$ (as in the proof of that lemma). Finally we use the semialgebraic-arc counting theorem of Habegger--Pila \cite[Corollary~7.2]{HP} and the exponential consequence of Ax's theorem \cite[Lemma~4.5]{BKS}. We give the construction and the exclusion of the arc explicitly.
+
+Let $g,t$ be the abelian and toric dimensions of $G$. Use the real direct sum $\operatorname{Lie}(G)=I V_T\oplus V_G$ of \cite[Section~2.2]{BKS}, where $I$ denotes multiplication by $i$, $V_T$ is the real span of the toric periods, and $V_G$ is the real span of the full period lattice $\Omega_G$. Let $p$ be the projection onto $V_G$. Fix period coordinates in which $\Omega_G=\mathbb Z^{2g+t}$ in $V_G$. Choose the half-open fundamental set
+\[
+ \mathcal F=I V_T\times[0,1)^{2g+t}.
+\]
+The exponential is injective on $\mathcal F$, is onto $G(\C)$, and is definable there. The half-open choice is a definable subset of the fundamental set with boundary used in the cited definability result. For $x$ counted in the theorem let $z\in\mathcal F$ be its logarithm and $m\leq N$ the order of $q_D(x)$. Then $mz\in\operatorname{Lie}(D)+\Omega_G$. There is $w_0\in m^{-1}\Omega_G$ with $z-w_0\in\operatorname{Lie}(D)$. Although $z$ need not be bounded, its period part $p(z)$ is bounded. The vector $p(z)-w_0$ belongs to the real span of $\Omega_D$. Choose the short basis $\omega_1,\ldots,\omega_k$ of $\Omega_D$ from \cite[Lemma~2.4(1)]{BKS}. Adding an integral combination of this basis to $w_0$, we obtain $w\in m^{-1}\Omega_G$ such that $z-w\in\operatorname{Lie}(D)$ and $p(z)-w$ has coefficients in $[0,1)$ in the chosen basis. Thus
+\[
+ \|w\|\leq C_G B(D),\qquad H(w)\leq C'_G B(D)m.
+\]
+Here $H$ is the maximum of the ordinary multiplicative rational heights of the coordinates in the fixed real basis (the nonperiod coordinates are zero). The denominator of each coordinate divides $m$, which proves the height estimate. In particular no bound on the noncompact part of $z$, or on the algebraic height of $x$, has been used. The lattice of a connected subgroup is $\Omega_D=\Omega_G\cap\operatorname{Lie}(D)$, so all these adjustments are genuine periods of $G$.
+
+Let $n=2g+2t$. For arbitrary real $n$-by-$n$ matrices $\psi$ define the family
+\[
+ \mathcal Z_{a,\psi}=\{(w,z)\in\mathbb R^n\times\mathcal F:
+ \exp_G(z)\in X_a,\ \psi(z-w)=0\}.
+\]
+This is one definable family in fixed real dimensions, including $a$ and the entries of $\psi$ as parameters. For each $D$ choose $\psi$ with kernel $\operatorname{Lie}(D)$. The preceding construction assigns to each point being counted a pair in this fiber with rational first coordinate of height at most $C'_G B(D)N$. Distinct points give distinct second coordinates. If \eqref{eq:subpowergeom} fails for a sufficiently large constant, apply \cite[Corollary~7.2, with $k=1$]{HP} to a finite collection of those pairs. It gives a continuous definable path $(w(s),z(s))$, $0\leq s\leq1$, in the same fiber, with $w$ semialgebraic and real analytic on $(0,1)$, $z$ nonconstant, and $z(0)$ the logarithm of one of the counted points. In particular $x(s)=\exp_G z(s)$ is continuous and nonconstant. In the quotient,
+\begin{equation}\label{eq:arcq}
+ q_D(x(s))=\exp_{G/D}\bigl((\mathrm d q_D)w(s)\bigr).
+\end{equation}
+The right side has a semialgebraic, real-analytic logarithm on the interior. By \cite[Lemma~4.5]{BKS}, the Zariski closure of this image is a coset $C$ in $G/D$.
+
+If $C$ is a point, the entire path $x(s)$ lies in a single fiber of $q_D|_{X_a}$. Its marked point $x(0)$ is isolated in this fiber: any positive-dimensional irreducible component through it would have weak direction contained in $D$, contradicting condition (2). A continuous nonconstant path in the fiber cannot start at such an isolated point, since its connected image containing the point would then be a singleton. If $C$ is positive dimensional, choose an irreducible component $U$ of $X_a\cap q_D^{-1}(C)$ containing $x(0)$ on which a nonempty open interval of the path lies. Such a component exists: there are finitely many closed components, those not containing $x(0)$ can be avoided near $s=0$, and the preimages of the remaining components are a finite closed cover of a small interval. At least one preimage has nonempty interior. By \eqref{eq:arcq}, the quotient image of that interval is Zariski dense in $C$; this follows from real analyticity on the connected interior and the identity theorem, applied to algebraic equations for any proposed smaller closed subset. Hence $\dim U\geq\dim C$. Since $q_D^{-1}(C)$ is a coset (the quotient has connected kernel), the weak direction of $U$ satisfies $\dim q_D(L_U)\leq\dim C\leq\dim U$. This again contradicts condition (2) at the marked point. Both alternatives are impossible, proving the bound.
+\end{proof}
+
+\begin{remark}[Precise overlap with existing counting methods]
+The definable family with variable real matrix and two logarithmic coordinates is the one used by \cite[Lemmas~4.3--4.5]{BKS} for curves, building on \cite[Corollary~7.2 and Section~9]{HP} for abelian varieties. We do not claim a new counting theorem in o-minimality. The deductions here are the geometric bound for arbitrary algebraic fibers under the strict quotient condition, and its application to relative degrees, where the direction is the intersection with the varying projection kernel rather than the whole special subgroup. The crucial additional check is the exclusion of the algebraic quotient arc in arbitrary dimension using optimality at its marked point. Neither genericity of the whole variety nor optimality of its image in the quotient suffices for that check.
+\end{remark}
+
+\begin{theorem}[Subpower relative degrees for varying kernels]\label{thm:subpower}
+Fix $G,V,K$ as in Theorem~\ref{thm:degree}. For every $\epsilon>0$ there is a constant $C_\epsilon$ depending only on these fixed objects, the fixed compactification and $\epsilon$, such that for any $K$-homomorphism $f:G\to Q$ and any algebraic optimal point $P\in V$, with
+\[
+ D=(H_P\cap\ker f)^0,\quad m=[K(P):K(f(P))],\quad d_b=[K(f(P)):K],
+\]
+we have
+\begin{equation}\label{eq:subpower}
+ m\leq C_\epsilon (B(D)d_b)^\epsilon.
+\end{equation}
+There is no bound on the dimension, degree or field of definition of the variable target $Q$ beyond the stated $K$-definition of $f$. There is no algebraic-height assumption. Moreover, put $K_0$ equal to the fixed extension of Lemma~\ref{lem:field}, and let
+\[
+ E=K_0(f(P),G(\overline K)_{\tor}),\qquad M=[E(P):E].
+\]
+Then
+\begin{equation}\label{eq:subpowertors}
+ M\leq C'_\epsilon B(D)^\epsilon.
+\end{equation}
+The latter bound is independent even of $d_b$.
+\end{theorem}
+\begin{proof}
+First work over $K_0$ so all connected subgroups of $G$ are defined over the ground field (and enlarge to split the torus if necessary). Write $d=[K_0(P):K_0]$ and $m_0=[K_0(P):K_0(f(P))]$. For every relative conjugate $P^\sigma$ the difference $R_\sigma=P^\sigma-P$ lies in $D+G_{\tor}$, by the component-group argument used in Theorem~\ref{thm:ranktwo}. It is a strict point for $D$ in $X_P=V-P$: for any positive-dimensional $U$ through it in $X_P$, translate by $P$ and use Lemma~\ref{lem:strict} for $P^\sigma$, whose connected special subgroup equals $H_P$. Thus Theorem~\ref{thm:subpowergeom} applies to the fixed algebraic family of translates of $V$.
+
+The torsion-order estimate of \cite[Lemma~4.1]{BKS}, for the fixed group over the enlarged field, says there is a torsion representative of $S(R_\sigma)$ of order at most $C[K_0(R_\sigma):K_0]^a$, for constants $C,a>0$ depending only on the fixed arithmetic group. Because $H_{R_\sigma}\subseteq D$, this bounds the order in $G/D$. Also $[K_0(R_\sigma):K_0]\leq d^2$: the difference is defined over the compositum of two fields of degree $d$. Hence $N\leq C d^{2a}$. All $m_0$ conjugates give distinct strict points, and Theorem~\ref{thm:subpowergeom} gives, for each $\eta>0$,
+\[
+ m_0\leq C_\eta (B(D)(m_0d_b)^{2a})^\eta,
+\]
+using $d\leq m_0d_b$. Choose $\eta$ with $2a\eta<1$ and small enough that both $\eta/(1-2a\eta)$ and $2a\eta/(1-2a\eta)$ are at most $\epsilon$. Rearrangement proves \eqref{eq:subpower} for $m_0$. Since $m\leq[K_0:K]m_0$, it proves the assertion over $K$ as well.
+
+For the second assertion every torsion point of $G/D$ lifts to a torsion point of $G$, as noted in Section~2. All such quotient torsion points are fixed over $E$. Consequently
+\[
+ \Gal(\overline K/E)\longrightarrow (G/D)_{\tor},\qquad
+ \sigma\longmapsto q_D(P^\sigma-P)
+\]
+is a homomorphism: the usual difference cocycle becomes additive because its values are fixed. Its image is finite of cardinality at most $M$, since each value is determined by the conjugate $P^\sigma$. Every element of the image has order at most $M$. The extension $E$ may be infinite algebraic over $K_0$; the orbit still has exactly the finite degree $M$ by separability. Use $N=M$ in Theorem~\ref{thm:subpowergeom} to get $M\leq C_\eta(B(D)M)^\eta$. For $0<\eta<1$, absorb $M^\eta$ and then choose $\eta/(1-\eta)\leq\epsilon$. This proves \eqref{eq:subpowertors}.
+\end{proof}
+
+\begin{corollary}[Absolute degree and the height bottleneck]\label{cor:absheight}
+For every $\epsilon>0$ the absolute field degrees of algebraic optimal points in a fixed $V$ over a fixed number field satisfy
+\begin{equation}\label{eq:absheight}
+ [K(P):K]\ll_\epsilon \max(1,h_L(P))^\epsilon,
+\end{equation}
+where $h_L$ is an ample logarithmic Weil height from the fixed compactification, chosen nonnegative up to an additive constant. In particular bounded-height optimal points are finite. More generally, a single polynomial upper bound for $h_L(P)$ in $[K(P):K]$, uniform on the optimal points of that $V$, would imply their finiteness.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:subpower} to the zero homomorphism, for which $D=H_P$ and $d_b=1$. By \cite[Lemma~4.2]{BKS} we have $B(H_P)\leq C[K(P):K]^u\max(1,h_L(P))^v$ for fixed exponents $u,v$ (enlarging the ground field by a fixed extension if needed). Apply \eqref{eq:subpower} with exponent $\eta$ sufficiently small, and absorb the factor $[K(P):K]^{u\eta}$ into the left side. The exponent $v\eta/(1-u\eta)$ can be made at most $\epsilon$. This proves \eqref{eq:absheight}. Northcott's theorem gives finiteness at bounded height. If $h_L(P)\leq C[K(P):K]^s$ for fixed $s$, choose $s\epsilon<1$ and absorb once more; the degrees, hence heights, are bounded. The use of \cite[Lemma~4.2]{BKS} here is a relation-complexity upper bound, not a bounded-height theorem for atypical points.
+\end{proof}
+
+\begin{remark}[Fixed rank versus a changing ambient group]\label{rem:rank}
+For the abelian projection, $R_\sigma\in T$, so the geometric bound may be applied entirely in the split torus to the family $(V-P)\cap T$. With toric rank $t$ fixed, the constant in \eqref{eq:subpowergeom} is uniform over fibers in any one algebraic family in $(\Gm)^t$. In particular it is uniform over fibers given by bounded numbers of polynomial equations of bounded degree in fixed torus coordinates, by using their coefficient space as parameter space. In this version use the degree $B_T(D)$ in a fixed toric compactification. One can also replace $B(D)$ in the proof of Theorem~\ref{thm:subpowergeom} by one plus the maximum norm of a shortest basis of the period lattice of $D$, in the fixed period coordinates; the lattice basis bound is the only use of degree in that proof.
+
+For this toric counting argument the order estimate has elementary uniform constants: when the torus is split over $K$ and $H_P$ is $K$-defined, $q_D^T(R_\sigma)$ is a torsion point in a split torus, defined over $K(P,P^\sigma)$. If it has order $n$, the field generated by its coordinates contains a primitive $n$-th root of unity, because the coordinate orders have least common multiple $n$. Thus $\varphi(n)\leq[K(R_\sigma):\Q]$ and $n\leq 2[K:\Q]^2[K(P):K]^4$, using $\varphi(n)^2\geq n/2$ (check this multiplicatively on prime powers). Absorption as above yields \eqref{eq:subpower} with $B_T(D)$ and constants uniform for fixed $t$, fixed fiber-equation bounds and bounded $[K:\Q]$, under the indicated split and subgroup-definition hypotheses. This does not give dimension-independent constants when toric rank is allowed to grow; nor is the field enlargement of Lemma~\ref{lem:field} uniform over arbitrary changing semiabelian varieties.
+\end{remark}
+
+\subsection{A finite geometric restriction on the intermediate directions}
+The strict inequality also controls positive-dimensional optimal loci when the lifting morphism has large generic relative dimension.
+\begin{theorem}[Large fibers remove the intermediate direction]\label{thm:largefiber}
+Let $f:G\to Q$ be a fixed complex semiabelian homomorphism, let $k=\dim\ker f$ and let $r=\dim V-\dim\overline{f(V)}$. For an optimal $W\subseteq V$ put $Z=\overline{f(W)}$, $D_W=(H_W\cap\ker f)^0$, and $e_f(W)=\dim D_W-(\dim W-\dim Z)\geq0$. If $D_W\ne(\ker f)^0$, then
+\begin{equation}\label{eq:largefiber}
+ e_f(W)\leq k-r-1.
+\end{equation}
+In particular, if $r\geq k-1$, every optimal $W$ has either $D_W=(\ker f)^0$ or $D_W=(L_W\cap\ker f)^0$. The possible $D_W$ then form a finite set. For $f=\pi$, this proves projected finite-rank finiteness without prescribing $T_W$ in arbitrary toric rank $t$, whenever $\dim V-\dim\overline{\pi(V)}\geq t-1$.
+\end{theorem}
+\begin{proof}
+Take a component $U$ of $V\cap f^{-1}(Z)$ containing $W$. It dominates $Z$ and has $r_U=\dim U-\dim Z\geq r$ by the fiber dimension theorem for a dominant morphism (applied to a component over a closed irreducible base locus). The special images $f(S(U))$ and $f(S(W))$ coincide by \eqref{eq:functor}, so
+\[
+ \delta(U)-\delta(W)=\dim D_U-\dim D_W-(\dim U-\dim W).
+\]
+If $U=W$, then $e_f(W)\leq k-1-r$ whenever $D_W$ is proper in the connected kernel. If $U\supsetneq W$, optimality gives
+\[
+ 0<\delta(U)-\delta(W)\leq k-r_U-e_f(W)\leq k-r-e_f(W),
+\]
+which yields the same inequality by integrality. If $r\geq k-1$ and $D_W$ is proper, this forces $e_f(W)=0$ (or excludes such a $W$ if the right side is negative). The weak coset containing $W$ gives
+\[
+ \dim W-\dim Z\leq\dim(L_W\cap\ker f)^0\leq\dim D_W.
+\]
+With equality of the outer dimensions, the connected subgroups in the last inequality coincide. By the weak-finiteness theorem \cite[Proposition~8.2 and Theorem~9.2]{BD}, the $L_W$ range over a finite set. Thus so do $D_W$. For $f=\pi$ apply Theorem~\ref{thm:projected} to that finite set. This argument uses no optimality assumption on $Z$ and allows a nonsurjective restriction of $f$ to $V$.
+\end{proof}
+
+\section{A single finite-rank arithmetic lifting group}\label{sec:integral}
+The next descent removes dependence of the finite-rank group on the intermediate toric direction. In contrast to the field-degree results, it works over $\C$, including finite-rank groups generated by transcendental points. It is not a finiteness theorem for the union of the resulting moving cosets.
+
+\begin{theorem}[Finite-rank lifting, independent of the toric direction]\label{thm:integral}
+Fix complex semiabelian varieties $G,Q$, a homomorphism $f:G\to Q$, and a finite-rank subgroup $\Gamma\subset Q(\C)$. Write $T$ for the maximal torus of $G$. There exists one finitely generated subgroup $\Lambda_0\subset G(\C)$ such that, for every $P\in G(\C)$ satisfying
+\[
+ f(P)\in\Gamma,\qquad D=(H_P\cap\ker f)^0\subset T,
+\]
+we have
+\begin{equation}\label{eq:integralcapture}
+ P\in D(\C)+\operatorname{Div}(\Lambda_0+G(\C)_{\tor}).
+\end{equation}
+Here $\operatorname{Div}(M)=\{x:[n]x\in M\text{ for some }n\geq1\}$. The division group on the right has finite rank and is independent of $P,D$. No optimality, algebraic-height or bounded-degree hypothesis is needed.
+
+More precisely, one may choose a finitely generated field $K\subset\C$ over $\Q$, depending only on the fixed data, such that $\Lambda_0\subset G(K)$, every $D$ in the theorem is $K$-defined, and $P'=q_D(P)$ belongs to $(G/D)(\overline K)$. If additionally $f(P)\in Q(K)$, then there exists $\gamma\in\Lambda_0$ with
+\begin{equation}\label{eq:integraltrace}
+ [d']P-\gamma\in D(\C)+G(\C)_{\tor},\qquad d'=[K(P'):K].
+\end{equation}
+When the original data are over a number field and $\Gamma\subset Q(\overline\Q)$, one can take $K$ a number field. The toric-intersection condition holds automatically for the abelian projection in every toric rank, or more generally for any homomorphism with toric connected kernel.
+\end{theorem}
+\begin{proof}
+\emph{Fixed data and one ring.} Choose finitely many $b_i\in\Gamma$ forming a basis modulo torsion over $\Q$. Each $b\in\Gamma$ satisfies $nb=\sum_i n_i b_i+t$ for integers $n>0,n_i$ and torsion $t$. Choose a finitely generated field $K$ over $\Q$ defining the groups, $f$ and these $b_i$, enlarged by a finite extension to split both maximal tori and define all geometric connected subgroups of $G$ (Lemma~\ref{lem:field}, or \cite[Lemma~2.6]{BKS}). That lemma applies over characteristic zero and its subgroup argument also gives descent from $\C$ to $\overline K$: abelian homomorphisms do not change under extension of algebraically closed fields, and a connected subgroup is determined by its torus and abelian image by uniqueness of the abelian lift in the quotient. In particular $D,H_P$ are $K$-defined. Division points of the $b_i$ and torsion points of $Q$ are algebraic over $K$, so $\Gamma\subset Q(\overline K)$.
+
+Let $A=G/T$. The group $A(K)$ is finitely generated by the Mordell--Weil and Lang--N\'eron theorems \cite{LN}. For the latter application one takes the algebraic closure of $\Q$ in $K$ as the constant number field, uses the regular function field extension and then Mordell--Weil for the trace. Choose generators $a_j$ of $A(K)$ and lifts $u_j\in G(K)$; these exist because $H^1(K,T)=0$ for a split torus.
+
+Choose a normal domain $R$ finitely generated over $\Z$, with fraction field $K$, and localize it so that $G,Q$ extend to semiabelian schemes $\mathcal G,\mathcal Q$ which are extensions of abelian schemes by split tori, with $f$ extending to a homomorphism, and all $b_i,u_j$ extend to sections. This is ordinary spreading out of finite presentation (the extension by a split torus is given by finitely many rigidified line bundles on the abelian variety). All connected subtori $D$ extend over this \emph{same} ring: a split connected subtorus corresponds to a saturated lattice and is a split subtorus over $R$. The quotient $\mathcal G/\mathcal D$ exists, as is seen by quotienting the locally trivial split-torus torsor over the abelian scheme, gluing the torsors under $\mathcal T/\mathcal D$, and descending the group law. Since $D\subset\ker f$, separatedness and the dense generic fiber of the flat $\mathcal D$ imply that $f$ kills $\mathcal D$; thus the induced $g_D:G/D\to Q$ extends over $R$.
+
+The group $R^\times$ is finitely generated. For completeness one can arrange this in the choice of $R$ as follows. Let $k$ be the algebraic closure of $\Q$ in $K$, a number field. Take a smooth geometrically integral affine $k$-model of $K$, and spread it over $\mathcal O_{k,S}$ with geometrically integral nonempty fibers after removing finitely many primes. Localize further to obtain the models and sections above. The resulting normal affine generic fiber is an open in a normal projective $k$-model. Divisors of units of $R$ on that projective model are supported on the finitely many boundary prime divisors. The kernel of this divisor map consists of constants (a rational function without zeros or poles on a normal projective geometrically integral variety is a constant). Constants that are units of $R$ are $S'$-units of $k$ for some finite $S'$: at all but finitely many primes of $k$ a nonempty reduced integral vertical fiber remains, and the valuation of a constant along it detects its ordinary prime valuation. Localization removes whole vertical fibers at only finitely many primes, by the finiteness of the prime divisors of a nonzero element. Dirichlet's unit theorem now proves the assertion, since the image in the group of boundary divisors is finitely generated. When $K=k$ one simply chooses $R=\mathcal O_{k,S}$.
+
+Define $\Lambda_0$ to be the subgroup of $G(K)$ generated by the fixed $u_j$ and the subgroup $T(R)=(R^\times)^{\dim T}$ in split coordinates. It is finitely generated. We will show it works for every direction without having to choose integral generators in any of the moving quotients.
+
+\emph{Local valuations.} At any height-one prime $v$ of $R$ the local ring $R_v$ is a discrete valuation ring. For each semiabelian model $\mathcal X$ in use, whose maximal torus has rank $l$ and is split, there is a homomorphism
+\[
+ \lambda_{v,\mathcal X}: X(K)\longrightarrow\Z^l,
+ \qquad \ker\lambda_{v,\mathcal X}=\mathcal X(R_v).
+\]
+The abelian image of a point extends over $R_v$ by properness and admits an integral lift, because the split-torus torsor over the local ring is trivial. Subtract such a lift and take valuations in the split torus. Two choices differ by an integral torus point. This gives additivity and functoriality for all maps of these models, acting on valuations by the induced map of cocharacters. In particular $\lambda$ vanishes on torsion.
+
+We also need that $\lambda_{v,\mathcal X}$ vanishes on the $K$-points of every $K$-defined abelian subvariety $J\subset X$. Here one cannot assume that the residue field is finite. Let $A_X$ be the abelian quotient and $\pi_X:X\to A_X$. By complete reducibility over $K$ and inversion of an isogeny up to multiplication, there exists a $K$-homomorphism $s:A_X\to J$ satisfying $s\circ\pi_X|_J=[m]_J$ for some $m>0$. Write $s'$ for the composite to $X$. The endomorphism $\pi_Xs'$ extends over $R_v$ to the abelian scheme by the N\'eron mapping property for abelian schemes over a discrete valuation ring \cite{BLR}. Pull back $\mathcal X$ along this endomorphism. Its split-torus torsor over the abelian scheme is trivial on the generic fiber, by the section $s'$. Every corresponding line bundle is trivial over the whole abelian scheme: a rational trivialization on the generic fiber has divisor supported on the special fiber, which is irreducible and reduced; such a divisor is a multiple of the principal divisor of a uniformizer. The abelian scheme is regular over the discrete valuation ring, so this proves triviality of the line bundle. Choose a section of the pullback torsor normalized at the identity. On the generic fiber it agrees with $s'$, since their difference is a morphism from the proper geometrically connected abelian variety to a split torus, hence constant and zero at the identity. Thus $s'$ takes $A_X(K)$ into $\mathcal X(R_v)$, again using properness. For $j\in J(K)$, $[m]j=s'(\pi_X(j))$ has zero valuation, hence so does $j$. The same holds for rational points of a torsion translate of $J$ after multiplying to remove the translating torsion. This proves the local assertion without compactness of a local field or any assumption on the reduction of the varying $J$.
+
+\emph{Trace.} Put $P'=q_D(P)$ and $H'=q_D(H_P)$. The restriction $g_D|_{H'}$ has finite kernel by the definition of $D$; it is an isogeny onto its image. As $P'$ is a torsion translate of a point of $H'$, its image is algebraic over $K$, and the corresponding isogeny fiber is finite and defined over $\overline K$, so $P'$ is algebraic over $K$. Choose $n$ such that $nf(P)=\sum_i n_i b_i+t$ with $t$ torsion. Put $x=[n]P'$. For any $\sigma\in\Gal(\overline K/K)$, $x^\sigma-x$ belongs to $H'+(G/D)_{\tor}$, and its image under $g_D$ is torsion. Finiteness of the kernel on $H'$ shows that $x^\sigma-x$ itself is torsion. Set
+\[
+ R_D=\sum_{x^\sigma\ {\rm distinct}}x^\sigma,\qquad d_x=[K(x):K].
+\]
+Then $R_D\in(G/D)(K)$, $R_D-[d_x]x$ is torsion, and $R_D\in H'+(G/D)_{\tor}$. The image $g_D(R_D)$ differs by torsion from $[d_x]\sum_i n_i b_i$. It is a rational point with zero local valuations at every height-one prime. If $f(P)\in Q(K)$, we can instead take $n=1$: each $\lambda_{v,\mathcal Q}(f(P))$ vanishes because a positive multiple of $f(P)$ differs from an integral combination of the $b_i$ by rational torsion. Its trace has the same required zero valuations.
+
+\emph{Elimination of the moving torus.} Let $T'=T/D$, and $E'=(H'\cap T')^0$. Quotienting by this further split subtorus gives an abelian image of $H'$, so the image of $R_D$ in $(G/D)/E'$ is a rational point in a torsion translate of an abelian subvariety. By the local assertion and functoriality, $\lambda_{v,\mathcal G/\mathcal D}(R_D)$ lies in the cocharacter subspace of $E'$. But the map on that subspace induced by $g_D$ is injective over $\Q$, since $g_D|_{H'}$ has finite kernel. Its image valuation is zero, hence the valuation of $R_D$ itself is zero at every $v$.
+
+Now choose an integral combination $\gamma_0$ of the fixed $u_j$ with the same abelian image in $A(K)$ as $R_D$. This uses that the quotient by $D\subset T$ does not change $A$. The difference $R_D-q_D(\gamma_0)$ lies in $(T/D)(K)$ and has zero valuation at every height-one prime (the $u_j$ are integral). In split coordinates it is thus a point of $(T/D)(R)$, since a normal noetherian domain is the intersection of its height-one discrete valuation rings and the same criterion applies to inverses. The split-torus quotient $T\to T/D$ admits a section as split tori, by splitting the exact sequence of free character lattices. It follows that this difference is the image of a point of the single fixed group $T(R)$. Hence $R_D=q_D(\gamma)$ for some $\gamma\in\Lambda_0$. We did not need a class-number or Picard-group bound on any quotient model.
+
+Combining with the trace identity gives $[nd_x]P-\gamma\in D(\C)+G(\C)_{\tor}$, since quotient torsion lifts to torsion in $G$. Divisibility of the connected complex torus $D$ gives \eqref{eq:integralcapture}. For $f(P)\in Q(K)$ we took $n=1$, $d_x=d'$, giving \eqref{eq:integraltrace}. All choices of the field, ring and generators preceded the choice of $D$.
+\end{proof}
+
+\begin{corollary}[Projected finite rank for toric kernels]\label{cor:integralfinite}
+Let $f:G\to Q$ be fixed with toric connected kernel, and let $\Gamma\subset Q(\C)$ be a fixed finite-rank subgroup. Among optimal subvarieties $W\subset V$ for which $f(\wcl W)\cap\Gamma\ne\varnothing$, any specified finite set of possible directions $D_W=(H_W\cap\ker f)^0$ permits only finitely many $W$. If $\dim V-\dim\overline{f(V)}\geq\dim\ker f-1$, the finiteness holds without prescribing the directions.
+\end{corollary}
+\begin{proof}
+For points and fixed $D$, Theorem~\ref{thm:integral} implies that $q_D(P)$ belongs to the single finite-rank group $q_D(\operatorname{Div}(\Lambda_0+G_{\tor}))$. Since $D\subset H_P$, apply Corollary~\ref{cor:fixed} and Mordell--Lang. For positive-dimensional $W$, the weak directions $L=L_W$ range over a finite set by weak finiteness. Work with the fixed smooth strata for $q_L:G\to G/L$ as in Lemma~\ref{lem:strata}. The point $p=q_L(W)$ is optimal in the corresponding $B_i$. Put $f_L:G/L\to Q/f(L)$ for the induced map. Its connected kernel is the image of $(\ker f)^0$ (since $f^{-1}(f(L))=\ker f+L$), hence toric. Its image on $p$ belongs to the image of $\Gamma$, by the assumption on $f(\wcl W)$. Since $L\subset H_W$ and $H_p=q_L(H_W)$, the connected intersection $H_p\cap\ker f_L$ has identity component $q_L(D_W)$, using the group equality $H_W\cap(\ker f+L)=(H_W\cap\ker f)+L$. There are finitely many such directions in the quotient. The point case gives finitely many $p$ for each fixed stratum, and $W$ is an irreducible component of the corresponding inverse-image intersection. Finally Theorem~\ref{thm:largefiber} makes the direction list finite under the asserted relative-dimension condition.
+\end{proof}
+
+\begin{remark}[What the descent does and does not remove]
+Theorem~\ref{thm:integral} gives a fixed finite-rank group even for arbitrary complex generators of $\Gamma$. The trace in the moving quotient is controlled by finitely many abelian lifts and units in one ring. It therefore does not require uniform generators of the rational points of the varying quotients. But the set of potential lifts is still a union of translates by varying subtori. Applying Mordell--Lang directly to that union, as though it were a finite-rank group, is unjustified. The strict quotient inequality and the large-fiber restriction are independent constraints on those directions. When $f=\pi$ and the generic relative dimension is at least $\dim T-1$, these constraints already give finiteness with a fixed finite-rank projected group. In smaller relative dimension, the general moving-direction finiteness problem is not settled by the descent.
 \end{remark}
 
 \section{A geometric reduction for mixed Shimura projections}
@@ -354,23 +575,28 @@ The current version of Gu--Huang \cite[Theorem~7.12, version 3]{GH} shows that t
 
 The specific remaining gaps are as follows.
 \begin{enumerate}
-\item Theorem~\ref{thm:projected} applies to finite-rank projected groups. All algebraic points of an abelian variety do not form a finite-rank group in general. Even an a priori bound on their field degrees would not by itself place them in a fixed finite-rank subgroup. The use of Mordell--Lang in the proof cannot simply be made uniform over all such groups.
-\item In Theorem~\ref{thm:degree}, uniformity over the relative intersection $D$ is not established. The proof does give uniformity over all quotient maps with the same $D$. If toric rank exceeds one, infinitely many different intermediate toric directions can occur; neither weak finiteness of $L_W$ nor a dimension bound on $T_W$ controls their lattice heights. Even in rank one the upper bound on relative degree does not supply a lower bound for the absolute degree in terms of special-closure complexity.
+\item For a fixed finite-rank projected group $\Gamma$, Theorem~\ref{thm:integral} captures all the relevant point lifts in $D+\Lambda$ for one fixed finite-rank group $\Lambda$. Corollary~\ref{cor:integralfinite} removes $D$ when the actual generic relative dimension is large enough. In lower relative dimension the union over moving subtori is not a finite-rank group, and finite-rank Mordell--Lang does not apply directly. Nor do all algebraic projected points belong to any fixed finite-rank group in general.
+\item Theorem~\ref{thm:ranktwo} eliminates the direction from the relative-degree bound for a fixed kernel of dimension at most two. Theorem~\ref{thm:subpower} handles arbitrary directions and quotient maps with a subpower complexity factor; it does not prove a constant bound in higher dimension. In particular, if $M=[K_0(f(P),G_{\tor})(P):K_0(f(P),G_{\tor})]$ is unbounded, $B(D)$ must grow faster than every fixed power of $M$: for each $s>0$ use the bound with $\epsilon<1/s$. Likewise along an unbounded relative-degree sequence with $d_b\leq C m^s$ for some fixed $s$, the inequality \eqref{eq:subpower} forces $B(D)$ to grow faster than every fixed power of $m$. This isolates the remaining complexity issue; it does not supply a large-orbit lower bound. For the fixed abelian projection the intersection degree of $D= (H_P\cap T)^0$ is bounded polynomially by the degree of $H_P$ (B\'ezout in fixed projective charts). The established degree--height bound of \cite[Lemma~4.2]{BKS} therefore still includes the unknown height of the optimal lift. Substituting it in \eqref{eq:subpower} is not a proof of uniform relative degree.
+\item Corollary~\ref{cor:absheight} reduces finiteness of algebraic optimal points in a fixed $V$ to a polynomial upper bound on their logarithmic heights in their field degrees. Known bounded-height results for intersections on the ordinary anomalous-free locus, including the semiabelian theorem recalled in \cite[Theorem~2.2]{BKS}, cannot be applied to all optimal points without establishing that locus hypothesis. Optimality is a condition on special defects of containing varieties, not the assertion that a point lies outside every positive-dimensional ordinary anomalous intersection. In particular, the inequality for $W$ through $P$ in Lemma~\ref{lem:strict} is an inequality involving $H_P$ and $L_W$, not the ambient expected-dimension inequality for all cosets. We do not assert the missing height estimate. Even finiteness of algebraic optimal points in all fixed $V$ needs a further reduction to handle positive-dimensional optimal loci and arbitrary complex fields of definition; one cannot simply treat the quotient images as optimal without the hypotheses of Lemma~\ref{lem:strata}.
 \item In the conditional rank-one projection reduction, the outstanding case is precisely $k_f(U)=1$, $r_f(U)=0$, and proper optimal $W$ with $k_f(W)=r_f(W)=0$ and $\delta_Y(W')=\delta_Y(U')$. The projected loci are not necessarily optimal; finiteness of optimal loci in $Y$ does not exclude a dense set of loci with defect equal to that of $U'$. This residual case includes, in the split semiabelian rank-one setting, subvarieties generically finite over their abelian projections with special subgroups of the points avoiding the torus. In that split setting their toric coordinates are torsion, but the abelian projections may vary outside every fixed finite-rank subgroup. Theorem~\ref{thm:coset} eliminates the case in which the abelian image is a coset; Proposition~\ref{prop:counter} proves that equal-defect points on an arbitrary noncoset abelian curve cannot all be captured in a fixed finite-rank subgroup. No contradiction follows for general lifting varieties.
 \end{enumerate}
-The concrete next objective in relative dimension one is a non-density theorem for these residual, generically finite loci, uniform in the varying special closures on the base. Such a theorem combined with optimal finiteness in the base would give optimal finiteness in the source by Corollary~\ref{cor:rankone}. Higher-dimensional fibers and the pure Shimura case would still require further arguments. In the arithmetic direction, a bound on special-closure complexity for projected points outside the proper base optimal loci, rather than another bound on relative lifting degree, is what the rank-one residual case requires. We make no claim that either objective is achieved.
+The concrete objective in relative dimension one remains non-density of the residual, generically finite loci, uniform in the varying special closures on the base. This must use the actual lifting variety, since Proposition~\ref{prop:counter} rules out a fixed finite-rank capture of all equal-defect points of the projected variety alone. For higher-dimensional toric kernels, the local trace descent and the large-fiber inequality reduce the arithmetic issue to strict intersections with translates by one fixed finite-rank group and moving toric directions; a polynomial height bound, or a uniform exclusion of these intersections, would be substantive progress. The counting theorem proved here is an upper bound on the relative number of conjugates and cannot alone exclude their existence. The pure Shimura case, and the remaining mixed Shimura projection cases, still require additional arguments. None of these unproved steps is used in the preceding theorems.
 
 \section{Relation to established work and checks}
-The weak closure directions and the saturated-special projection argument are due to Barroero--Dill \cite[Proposition~8.2, Lemma~8.3, Theorem~9.2]{BD}. Aslanyan \cite{Asl} and the later distinguished-category treatment \cite{BDML} already combine weakly special finiteness with finite-rank Mordell--Lang to study atypical loci under a finite-rank or $\Sigma$-orbit restriction in the ambient variety. The projected restriction here is different: its inverse image is not a finite-rank subgroup of the ambient group. The new deduction uses the largest abelian subgroup of a quotient by the specified toric direction to recover an actual finite-rank group. The degree bound uses the known uniform finite-rank theorem only for the fixed translate family; it does not assume uniformity across varying semiabelian quotients. The additional coset-image case uses only the established complete reducibility of abelian varieties and the preceding finiteness theorem, and the obstruction for noncoset curves uses ordinary intersection degrees. These deductions are recorded for reuse, without asserting that no equivalent formulations exist in the literature.
+The weak closure directions and the saturated-special projection argument are due to Barroero--Dill \cite[Proposition~8.2, Lemma~8.3, Theorem~9.2]{BD}. Aslanyan \cite{Asl} and the later distinguished-category treatment \cite{BDML} already combine weakly special finiteness with finite-rank Mordell--Lang to study atypical loci under a finite-rank or $\Sigma$-orbit restriction in the ambient variety. The projected restriction here is different: its inverse image is not a finite-rank subgroup of the ambient group. The new deduction uses the largest abelian subgroup of a quotient by the specified toric direction to recover an actual finite-rank group. The fixed-direction degree bound uses the known uniform finite-rank theorem only for the fixed translate family. The varying-direction estimate instead uses the uniform definable family and exponential arc argument of Habegger--Pila \cite{HP} and Barroero--K\"uhne--Schmidt \cite{BKS}. The local trace descent uses the standard finite generation and good-reduction properties of abelian varieties, rather than a new arithmetic point-counting input. The additional coset-image case uses only the established complete reducibility of abelian varieties and the preceding finiteness theorem, and the obstruction for noncoset curves uses ordinary intersection degrees. These deductions are recorded for reuse, without asserting that no equivalent formulations exist in the literature.
 
-Several boundary cases test the hypotheses. With $T=0$, Theorem~\ref{thm:projected} recovers finite-rank finiteness via the known quotient and Mordell--Lang results. With $A=0$, its fixed-direction restriction is indispensable to the argument, so it is not a proof of toric Zilber--Pink. With $D=0$, Theorem~\ref{thm:degree} reduces to Proposition~\ref{prop:transverse}; with $D$ of positive dimension it also uses quasi-finiteness on fixed strata. Dropping optimality invalidates that latter step: a point on a positive-dimensional component of a fiber lying in its special closure need not be isolated. For mixed Shimura morphisms the relative-defect identity uses equidimensionality of fibers on special closures, not merely equidimensionality on the ambient source. Finally, the inequality in Proposition~\ref{prop:residual} is one-sided and cannot be reversed to obtain optimality of a lift or of its image. These distinctions are necessary for the stated conclusions.
+Several boundary cases test the hypotheses. With $T=0$, Theorem~\ref{thm:projected} recovers finite-rank finiteness via the known quotient and Mordell--Lang results. With $A=0$, the finite-rank descent can have $D=H_P$ and contributes no additional arithmetic restriction; none of these statements proves toric Zilber--Pink. For a fixed large-fiber projection we now know a finite direction list, but not for an arbitrary lower-dimensional lift. With $D=0$, Theorem~\ref{thm:degree} reduces to Proposition~\ref{prop:transverse}; with $D$ of positive dimension it also uses quasi-finiteness on fixed strata. Dropping optimality invalidates that latter step: a point on a positive-dimensional component of a fiber lying in its special closure need not be isolated. For mixed Shimura morphisms the relative-defect identity uses equidimensionality of fibers on special closures, not merely equidimensionality on the ambient source. Finally, the inequality in Proposition~\ref{prop:residual} is one-sided and cannot be reversed to obtain optimality of a lift or of its image. These distinctions are necessary for the stated conclusions.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{Asl} V. Aslanyan, \emph{Some remarks on atypical intersections}, Proc. Amer. Math. Soc. \textbf{149} (2021), 4649--4660. \href{https://doi.org/10.1090/proc/15611}{doi:10.1090/proc/15611}; \href{https://arxiv.org/abs/1905.00827v3}{arXiv:1905.00827v3}.
 \bibitem{BD} F. Barroero and G. A. Dill, \emph{Distinguished categories and the Zilber--Pink conjecture}, Amer. J. Math. \textbf{147} (2025), 715--778. \href{https://doi.org/10.1353/ajm.2025.a961345}{doi:10.1353/ajm.2025.a961345}; \href{https://arxiv.org/abs/2103.07422v4}{arXiv:2103.07422v4}. The theorem numbering used here is that of version 4.
 \bibitem{BDML} F. Barroero and G. A. Dill, \emph{Hecke orbits and the Mordell--Lang conjecture in distinguished categories}, J. Number Theory \textbf{287} (2026), 154--190. \href{https://doi.org/10.1016/j.jnt.2026.01.004}{doi:10.1016/j.jnt.2026.01.004}; \href{https://arxiv.org/abs/2401.11193v2}{arXiv:2401.11193v2}.
 \bibitem{GH} K. Gu and C. Huang, \emph{On special subvarieties of the universal semi-abelian scheme and Zilber--Pink conjectures}, \href{https://arxiv.org/abs/2410.17755v3}{arXiv:2410.17755v3}, revised 14 September 2026. Version 3 is used because the authors explicitly correct an earlier statement.
 \bibitem{McQ} M. McQuillan, \emph{Division points on semi-abelian varieties}, Invent. Math. \textbf{120} (1995), 143--160. \href{https://geodesic.mathdoc.fr/item/IM_1995__120_2_144272/}{Bibliographic record}.
 \bibitem{Pink} R. Pink, \emph{A common generalization of the conjectures of Andr\'e--Oort, Manin--Mumford, and Mordell--Lang}, unpublished manuscript (2005). \href{https://people.math.ethz.ch/~pink/ftp/AOMMML.pdf}{Author's manuscript}.
+\bibitem{HP} P. Habegger and J. Pila, \emph{O-minimality and certain atypical intersections}, Ann. Sci. \`Ec. Norm. Sup\'er. (4) \textbf{49} (2016), 813--858. \href{https://doi.org/10.24033/asens.2296}{doi:10.24033/asens.2296}.
+\bibitem{BKS} F. Barroero, L. K\"uhne and H. Schmidt, \emph{Unlikely intersections of curves with algebraic subgroups in semiabelian varieties}, Selecta Math. (N.S.) \textbf{29} (2023), article 18. \href{https://doi.org/10.1007/s00029-022-00823-w}{doi:10.1007/s00029-022-00823-w}; \href{https://arxiv.org/abs/2108.12405}{arXiv:2108.12405}. Lemma numbers are those of the published version.
+\bibitem{LN} S. Lang and A. N\'eron, \emph{Rational points of abelian varieties over function fields}, Amer. J. Math. \textbf{81} (1959), 95--118.
+\bibitem{BLR} S. Bosch, W. L\"utkebohmert and M. Raynaud, \emph{N\'eron Models}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol. 21, Springer-Verlag, 1990, Chapter 1 (the N\'eron mapping property and the good-reduction case).
 \end{thebibliography}
 \end{document}

@@ -2,9 +2,9 @@
 
 ## Projection and finiteness in semiabelian varieties
 
-[Read the paper (PDF, 13 pages)](zilber-pink-projection-reductions.pdf) · [LaTeX source](zilber-pink-projection-reductions.tex)
+[Read the paper (PDF, 23 pages)](zilber-pink-projection-reductions.pdf) · [LaTeX source](zilber-pink-projection-reductions.tex)
 
-The paper bounds relative degrees of optimal lifts and proves finiteness for specified classes of subvarieties. It separates the fixed toric direction case from the uniformity problem over varying subgroups.
+The paper bounds relative degrees of optimal lifts and proves finiteness for specified classes of subvarieties. The extension treats varying kernels of dimension at most two and gives a subpower estimate in higher dimension. An absolute Galois-orbit lower bound is still missing.
 
 ## First working paper
 
